@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/fraunces/opsz.css";
 import "@fontsource-variable/source-serif-4/wght.css";
 import "@fontsource-variable/source-sans-3/wght.css";
+import "@sasarjan/web-core/styles.css";
 import "./globals.css";
-import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { JsonLd } from "@/components/ui";
 import { site } from "@/content/site";
@@ -31,6 +31,8 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+// <main> and the footer come from the route layouts ((site)/layout.tsx, ecosystem/layout.tsx, and
+// not-found.tsx), so /ecosystem can render the condensed shared footer band.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
@@ -39,10 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
-        <SiteFooter />
+        {children}
         <JsonLd
           data={{
             "@context": "https://schema.org",
