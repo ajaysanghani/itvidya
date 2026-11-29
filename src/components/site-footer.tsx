@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { SharedFooter } from "@sasarjan/web-core";
 import { ItMeaning, Wordmark } from "@/components/wordmark";
 import { footerNav, site } from "@/content/site";
 import { getDomains } from "@/lib/content";
+import { sharedSite } from "@/site.config";
 
-export function SiteFooter() {
+/** `condensed` drops the shared ecosystem tagline and introduction, for /ecosystem, which already shows them. */
+export function SiteFooter({ condensed = false }: { condensed?: boolean }) {
   const domains = getDomains();
   return (
     <footer data-site-footer className="relative mt-24 overflow-hidden bg-forest-deep text-white/80">
@@ -52,6 +55,11 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
+      </div>
+
+      {/* The shared SaSarjan ecosystem band; its dark tokens are set on .itv-footer-band in globals.css. */}
+      <div className="itv-footer-band relative border-t border-white/10">
+        <SharedFooter variant="band" site={sharedSite} linkComponent={Link} condensed={condensed} />
       </div>
 
       <div className="relative border-t border-white/10">

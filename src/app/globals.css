@@ -400,3 +400,35 @@
   background-size: 22px 22px;
   mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%);
 }
+
+/*
+ * @sasarjan/web-core: brand the shared ecosystem components with --swc-* tokens only
+ * (never restyle .swc- internals). The package stylesheet is imported before this file.
+ */
+:root {
+  --swc-text: var(--color-ink);
+  --swc-muted: var(--color-muted);
+  --swc-accent: var(--color-forest);
+  --swc-focus: var(--color-turmeric);
+  --swc-border: var(--color-line);
+  --swc-surface: var(--color-paper-deep);
+  --swc-card: var(--color-card);
+  --swc-radius: var(--radius-card);
+  --swc-max-width: 76rem; /* matches .container-page */
+  --swc-scroll-margin: 0px; /* html scroll-padding-top already clears the sticky header */
+}
+
+@media (min-width: 640px) {
+  :root {
+    --swc-gutter: 2rem; /* matches .container-page */
+  }
+}
+
+/* The band sits inside the dark forest-deep footer (SEVEN-SITE-ROLLOUT.md, IT Vidya). */
+.itv-footer-band .swc-footer {
+  --swc-footer-bg: transparent;
+  --swc-footer-text: #fff;
+  --swc-footer-muted: rgb(255 255 255 / 0.75);
+  --swc-border: rgb(255 255 255 / 0.15);
+  --swc-footer-focus: #fff;
+}

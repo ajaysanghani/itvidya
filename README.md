@@ -16,6 +16,7 @@ IT Vidya (ITVidya.com) is a lifelong learning commons for inner transformation, 
 | Learning journeys | `/journeys`, `/journeys/[slug]` (3 journeys × 5 steps) |
 | Knowledge resources | `/knowledge` (A–Z index), `/knowledge/[slug]` (24 resources) |
 | About, Contribute, Principles, Contact | `/about`, `/contribute`, `/principles`, `/contact` |
+| SaSarjan ecosystem (shared package) | `/ecosystem` |
 | SEO | `/sitemap.xml`, `/robots.txt`, Open Graph images, JSON-LD |
 | Search index (lazy-loaded) | `/search-index.json` |
 
@@ -61,6 +62,12 @@ Copy `.env.example` to `.env.local` and adjust:
 | `NEXT_PUBLIC_CONTACT_EMAIL` | A real, monitored address. **Leave unset until one exists.** When unset, the Contact page and Contribute form show a clearly labelled placeholder and never claim anything was sent. When set, the proposal form offers "Open in email app". |
 
 Both are read at build time, so rebuild after changing them.
+
+## Shared SaSarjan ecosystem
+
+The `/ecosystem` page and the ecosystem band in the footer come from [`@sasarjan/web-core`](https://www.npmjs.com/package/@sasarjan/web-core), pinned to an exact version (currently 0.3.1). Their wording lives in the package; this site only sets options in `src/site.config.ts` and `--swc-*` tokens in `src/app/globals.css`. Dependabot opens a weekly pull request for new releases.
+
+The footer is rendered by route layouts (through `src/components/page-frame.tsx`) so that `/ecosystem` can ask for the condensed band. A new top-level route belongs in `src/app/(site)/`; one placed elsewhere needs its own layout using `PageFrame`.
 
 ## Contact Us form (Notion)
 
@@ -130,6 +137,7 @@ Key ideas in the schema:
 
 ```
 src/app/                # Routes (App Router), sitemap, robots, OG images, search index
+src/site.config.ts      # Settings for the shared SaSarjan footer band and /ecosystem
 src/components/         # Header, footer, cards, integral map, glyphs, explore browser,
                         # journey stepper, proposal form, shared UI
 src/lib/content.ts      # Content accessors, validation, labels, search index

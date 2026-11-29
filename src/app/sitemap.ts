@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/principles", priority: 0.6 },
     { path: "/contribute", priority: 0.6 },
     { path: "/contact", priority: 0.4 },
+    { path: "/ecosystem", priority: 0.4 },
   ];
   return [
     ...staticPages.map((p) => ({ url: absoluteUrl(p.path), priority: p.priority })),
