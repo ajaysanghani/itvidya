@@ -15,8 +15,6 @@ const TYPES = [
 
 interface Props {
   contactEmail: string | null;
-  /** True when the Notion "Contact Us" form is published on /contact. */
-  hasContactForm: boolean;
   domains: { slug: string; title: string }[];
   resourceTitles: Record<string, string>;
 }
@@ -60,7 +58,7 @@ function compose(d: Draft, typeLabel: string, domainLabel: string) {
   ].join("\n");
 }
 
-export function ProposalForm({ contactEmail, hasContactForm, domains, resourceTitles }: Props) {
+export function ProposalForm({ contactEmail, domains, resourceTitles }: Props) {
   const params = useSearchParams();
   const formId = useId();
   const resultRef = useRef<HTMLDivElement>(null);
@@ -287,23 +285,14 @@ export function ProposalForm({ contactEmail, hasContactForm, domains, resourceTi
             <p className="mt-2 text-ink-soft">
               Nothing has been sent yet. Open it in your email app to send it to {contactEmail}, or copy the text.
             </p>
-          ) : hasContactForm ? (
+          ) : (
             <p className="mt-2 text-ink-soft">
               <strong className="font-semibold text-ink">Nothing has been sent yet.</strong> Copy the text below, then paste
               it into our{" "}
               <a href="/contact" className="link-quiet text-forest">
                 Contact Us form
               </a>{" "}
-              and choose the topic &ldquo;Contribution or proposal&rdquo;.
-            </p>
-          ) : (
-            <p className="mt-2 text-ink-soft">
-              <strong className="font-semibold text-ink">Nothing has been sent.</strong> Our Contact Us form is still being
-              set up, so please copy or download your proposal and keep it for now. The form will appear on the{" "}
-              <a href="/contact" className="link-quiet text-forest">
-                Contact page
-              </a>
-              .
+              and choose the topic &ldquo;Contribution or review&rdquo;.
             </p>
           )}
           <pre className="mt-5 max-h-80 overflow-auto rounded-xl border border-line-soft bg-card p-4 font-sans text-sm whitespace-pre-wrap text-ink-soft">

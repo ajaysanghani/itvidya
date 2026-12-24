@@ -81,7 +81,7 @@ export const principles: Principle[] = [
       "Learning should not require surveillance. Version 1 of IT Vidya has no accounts and no tracking of individual learners. The only personal data we receive is what people choose to send us.",
     practice: [
       "Journey progress, if you mark it, is stored only in your own browser.",
-      "The Contact Us form is a Notion Form: submissions are stored in IT Vidya's Notion workspace, used only to respond and for the purpose they were sent, and are subject to Notion's privacy policy.",
+      "Messages sent through our Contact Us form are stored in our Notion workspace and used only to reply.",
       "The contribution proposal form sends nothing; it only prepares text for you to send yourself.",
       "Any future analytics or data collection will be disclosed here before it is introduced.",
     ],

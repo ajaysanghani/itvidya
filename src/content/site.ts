@@ -6,7 +6,6 @@ import type { License } from "./schema";
  */
 
 const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null;
-const notionFormUrl = process.env.NEXT_PUBLIC_NOTION_FORM_URL?.trim() || null;
 
 export const site = {
   name: "IT Vidya",
@@ -30,12 +29,6 @@ export const site = {
   contact: {
     email: contactEmail,
     placeholder: "Contact address to be announced",
-    /**
-     * Public share link of the "Contact Us" Notion Form (Notion database
-     * "IT Vidya — Contact Us" → form view → Share form → anyone with the link).
-     * Submissions land as rows in that Notion database.
-     */
-    notionFormUrl,
   },
   editorialTeam: "IT Vidya Editorial Team",
 } as const;

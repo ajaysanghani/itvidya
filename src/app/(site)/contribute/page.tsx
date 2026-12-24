@@ -189,7 +189,6 @@ export default function ContributePage() {
             <Suspense fallback={<p className="text-ink-soft">Loading the proposal form…</p>}>
               <ProposalForm
                 contactEmail={site.contact.email}
-                hasContactForm={Boolean(site.contact.notionFormUrl)}
                 domains={domains}
                 resourceTitles={resourceTitles}
               />

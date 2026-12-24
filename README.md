@@ -2,7 +2,7 @@
 
 **Understand Yourself. Understand Life. Think Integrally.**
 
-IT Vidya (ITVidya.com) is a lifelong learning commons for inner transformation, integral thinking and whole-life learning. This repository contains Version 1: a fully static, content-driven website.
+IT Vidya (ITVidya.com) is a lifelong learning commons for inner transformation, integral thinking and whole-life learning. This repository contains Version 1: a content-driven website of pre-rendered pages.
 
 > **IT = Inner Transformation · Integral Thinking.** *Vidyā* is Sanskrit for knowledge that illuminates. IT Vidya is not an information-technology education site.
 
@@ -26,7 +26,7 @@ IT Vidya (ITVidya.com) is a lifelong learning commons for inner transformation, 
 - Tailwind CSS 4 (design tokens in `src/app/globals.css`)
 - Self-hosted open-licence fonts via Fontsource: Fraunces, Source Serif 4, Source Sans 3 (SIL Open Font License)
 - All illustrations are original inline SVG — no external images or hotlinked assets
-- No database, CMS, accounts, analytics or backend of its own; the Contact Us form is a hosted Notion Form
+- No database, CMS, accounts or analytics of its own; the only server code is the Contact Us API route, which saves to Notion
 
 ShadCN UI was not added: native `<details>`, buttons and links covered every interaction with less JavaScript.
 
@@ -58,10 +58,11 @@ Copy `.env.example` to `.env.local` and adjust:
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical URLs, Open Graph, sitemap and robots. Defaults to `https://itvidya.com`. |
-| `NEXT_PUBLIC_NOTION_FORM_URL` | Public share link of the **Contact Us** Notion Form. When set, `/contact` embeds the form (with an "open in a new tab" fallback). When unset, a clearly labelled "being set up" notice is shown. |
+| `NOTION_TOKEN` | Secret of the Notion integration that saves Contact Us messages. Server only. |
+| `NOTION_LEADS_DATABASE_ID` | The Notion database that receives them. Server only. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | A real, monitored address. **Leave unset until one exists.** When unset, the Contact page and Contribute form show a clearly labelled placeholder and never claim anything was sent. When set, the proposal form offers "Open in email app". |
 
-Both are read at build time, so rebuild after changing them.
+The `NEXT_PUBLIC_` values are read at build time, so rebuild after changing them.
 
 ## Shared SaSarjan ecosystem
 
@@ -71,38 +72,28 @@ The footer is rendered by route layouts (through `src/components/page-frame.tsx`
 
 ## Contact Us form (Notion)
 
-The Contact Us form is a native **Notion Form**. Submissions arrive as rows in the Notion database **"IT Vidya — Contact Us"** (properties: Name, Email, Topic, Message, Related page, Consent, Status, Received), which also has an **Inbox** board grouped by Status.
+The form on `/contact` posts to `/api/contact`, which adds a row to our common Notion database. In Notion, give the integration behind `NOTION_TOKEN` access to that database (**••• → Connections**). The database needs these columns, with these exact names:
 
-To publish it:
+| Column | Type | Value |
+| --- | --- | --- |
+| `Name` | Title | |
+| `Email` | Email | |
+| `Phone` | Phone | Left out if empty |
+| `Type` | Select | Always `Contact` |
+| `Website` | Select | Always `itvidya.com` |
+| `Message` | Text | Topic, message, then the page path and referrer |
 
-1. In Notion, open the database → **Contact Us form** view.
-2. Add the questions for Email, Topic, Message, Related page and Consent (Name is already there). Mark Name, Email, Message and Consent as required.
-3. **Share form** → set access to **Anyone with the link** → copy the link.
-4. Set `NEXT_PUBLIC_NOTION_FORM_URL` to that link and rebuild/redeploy.
-
-If Notion refuses to load inside an iframe in some browsers, visitors can still use the "Open the contact form in a new tab" link under the embed.
+If a setting is missing or Notion refuses the row, the visitor sees an error and the reason is written to the server log.
 
 ## Deployment
 
-**Option A — any Node host or Vercel** (recommended):
+The contact form needs a server, so use Vercel or any Node host:
 
 ```bash
 npm run build && npm run start
 ```
 
 On Vercel, import the repository; no extra configuration is needed. Set the environment variables above in the project settings.
-
-**Option B — pure static hosting** (Netlify, Cloudflare Pages, GitHub Pages, S3, nginx…):
-
-```bash
-npm run build:static   # writes a fully static site to ./out
-```
-
-Notes for static hosting:
-
-- Pages are emitted as `about.html`, `knowledge/<slug>.html`, etc. Configure the host to serve `/<path>` from `/<path>.html` (most static hosts do this automatically; for nginx use `try_files $uri $uri.html $uri/ =404;`).
-- Open Graph images are emitted as extension-less files named `opengraph-image`. Configure the host to serve them as `image/png` if it does not detect the type.
-- `404.html` is the not-found page.
 
 ## Content model
 

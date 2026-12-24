@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ContactChannel } from "@/components/contact-channel";
-import { NotionContactForm } from "@/components/notion-contact-form";
+import { ContactForm } from "@/components/contact-form";
 import { PageHeader } from "@/components/ui";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -53,7 +53,7 @@ export default function ContactPage() {
           <p className="mt-2 mb-6 text-ink-soft">
             Fill in the form below. Your message goes straight to the IT Vidya team&rsquo;s inbox in Notion.
           </p>
-          <NotionContactForm />
+          <ContactForm />
         </section>
 
         <aside className="space-y-8 lg:col-span-5" aria-label="About contacting IT Vidya">
@@ -79,12 +79,8 @@ export default function ContactPage() {
           <div className="rounded-2xl bg-forest-soft/60 p-6 text-[0.98rem] text-ink-soft">
             <h2 className="text-lg font-medium text-ink">Your privacy</h2>
             <p className="mt-2">
-              The contact form is provided by Notion. What you submit is stored in IT Vidya&rsquo;s Notion workspace,
-              used only to reply to you and for the purpose you wrote about, and handled under{" "}
-              <a href="https://www.notion.com/trust/privacy-policy" className="link-quiet text-forest" target="_blank" rel="noopener noreferrer">
-                Notion&rsquo;s privacy policy
-              </a>
-              . Please don&rsquo;t include sensitive personal information. See our{" "}
+              Messages sent through our form are stored in our Notion workspace and used only to reply. Please
+              don&rsquo;t include sensitive personal information. See our{" "}
               <Link href="/principles#privacy" className="link-quiet text-forest">
                 privacy principle
               </Link>
