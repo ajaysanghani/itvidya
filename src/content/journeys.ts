@@ -213,7 +213,7 @@ export const journeys: Journey[] = [
         title: "Separating facts from interpretations",
         focus: "The foundations of critical thinking",
         summary: [
-          "Clear thinking depends on knowing what kind of statement you are dealing with. Most disagreements turn out to be about interpretations and assumptions, not facts.",
+          "Clear thinking depends on knowing what kind of statement you are dealing with. Many disagreements are about interpretations and assumptions, not facts.",
           "This week you practise four-colour reading on real material.",
         ],
         resources: ["facts-opinions-assumptions-and-interpretations"],
@@ -454,7 +454,7 @@ export const journeys: Journey[] = [
         ],
         exercise: {
           title: "Map a shared problem",
-          time: "Two weeks, a few conversations",
+          time: "A few conversations over one or two weeks",
           instructions: [
             "Choose one shared issue in your area.",
             "Talk with at least five people affected about how they see it.",

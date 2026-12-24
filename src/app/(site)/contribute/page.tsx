@@ -8,7 +8,7 @@ import { getDomains, getResources } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contribute — Share What You Know",
+  title: "Contribute",
   description:
     "Help build the IT Vidya knowledge commons: propose resources, suggest corrections, offer expert review or share experience from teaching and facilitation.",
   path: "/contribute",
@@ -21,7 +21,7 @@ const ways = [
   },
   {
     title: "Suggest corrections",
-    text: "Point out errors, unclear passages, unfair summaries or missing perspectives in existing content.",
+    text: "Point out errors, unclear passages, unfair summaries or missing perspectives, using the link on any resource or our contact form.",
   },
   {
     title: "Review as an expert",
@@ -51,7 +51,7 @@ const criteria = [
 ];
 
 const process = [
-  { title: "Propose", text: "Prepare a short proposal using the form below." },
+  { title: "Propose", text: "Prepare a short proposal below, then send it through our contact form." },
   { title: "Conversation", text: "An editor responds with questions or suggestions." },
   { title: "Drafting", text: "You write or revise, with editorial support." },
   { title: "Review", text: "The draft is checked for accuracy, fairness and clarity." },
@@ -77,7 +77,7 @@ const faqs = [
   },
   {
     q: "How long will it take to hear back?",
-    a: "IT Vidya is in its first version and the editorial process is still being set up, so responses may take time. We would rather be honest about that than promise a turnaround we cannot keep.",
+    a: "Our editorial process is still being set up, so replies may take time. We would rather say so than promise a date we cannot keep.",
   },
 ];
 
@@ -89,7 +89,7 @@ export default function ContributePage() {
     <>
       <PageHeader
         eyebrow="Contribute"
-        title="Share What You Know"
+        title="Share what you know."
         lead={
           <p>
             IT Vidya is a knowledge commons. It grows through teachers, researchers, practitioners, elders, students and
@@ -161,11 +161,11 @@ export default function ContributePage() {
             <SectionHeading
               id="proposal-title"
               eyebrow="Contribution proposal"
-              title="Prepare your proposal"
+              title="Prepare your proposal."
               intro={
                 <p>
-                  Fill in what you can. You will get a formatted proposal to{" "}
-                  {site.contact.email ? "email to us" : "paste into our Contact Us form"}.
+                  Fill in what you can. We will turn it into a clear proposal for you to check and send through our contact
+                  form.
                 </p>
               }
             />
@@ -176,7 +176,7 @@ export default function ContributePage() {
                 <div className="card p-6">
                   <p className="eyebrow">Just a quick note?</p>
                   <p className="mt-3 text-ink-soft">
-                    For short questions, corrections or ideas, our Contact Us form is the fastest way to reach the team.
+                    For short questions, corrections or ideas, write to us directly. No proposal needed.
                   </p>
                   <Link href="/contact" className="btn btn-secondary mt-5">
                     Contact us

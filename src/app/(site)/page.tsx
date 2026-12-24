@@ -45,11 +45,11 @@ const commonsRoles = [
     text: "Read, reflect and practise at your own pace. Ask questions, notice what is unclear, and tell us when something could be better.",
   },
   {
-    title: "Educators & facilitators",
+    title: "Educators and facilitators",
     text: "Use resources and journeys with classes, study circles and families. Share what worked, what did not, and what your learners asked.",
   },
   {
-    title: "Contributors & reviewers",
+    title: "Contributors and reviewers",
     text: "Propose new resources, bring expertise from your field or tradition, review content for accuracy and suggest corrections.",
   },
 ];
@@ -90,10 +90,10 @@ export default function HomePage() {
             <p className="mt-7 max-w-xl text-xl text-ink-soft sm:text-[1.375rem] sm:leading-relaxed">{site.statement}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/explore" className="btn btn-primary">
-                Explore Knowledge <ArrowRight />
+                Explore knowledge <ArrowRight />
               </Link>
               <Link href="/journeys" className="btn btn-secondary">
-                Begin a Learning Journey
+                Begin a learning journey
               </Link>
             </div>
             <p className="mt-10 font-display text-lg text-muted italic">{site.tagline}</p>
@@ -172,7 +172,7 @@ export default function HomePage() {
           <div className="lg:col-span-5">
             <p className="eyebrow">Why this matters</p>
             <h2 id="why-title" className="mt-3 text-3xl leading-tight font-medium sm:text-[2.5rem]">
-              Most of life&rsquo;s important lessons are not taught anywhere.
+              Some of life&rsquo;s most important lessons are rarely taught.
             </h2>
           </div>
           <div className="prose-body lg:col-span-7">
@@ -182,14 +182,13 @@ export default function HomePage() {
               one another and to our daily choices.
             </p>
             <p>
-              <strong className="font-semibold text-ink">Inner transformation</strong> is the slow, practical work of seeing
-              ourselves more clearly, so that our actions come a little more from understanding and a little less from habit
-              or pressure. <strong className="font-semibold text-ink">Integral thinking</strong> is the habit of seeing a
-              question from many sides — inner and outer, personal and collective — and noticing how the parts relate.
+              Looking within and seeing the whole support each other. When we know our own needs and habits better, we can
+              listen to a different view without feeling threatened by it. When we see how a situation fits together, we
+              understand our own part in it.
             </p>
             <p>
-              Neither is a destination. Both are ways of learning that can make ordinary life steadier, kinder and more
-              meaningful. IT Vidya exists to support that learning — openly, honestly and for everyone.
+              Neither is a destination. Both can make ordinary life steadier, kinder and more meaningful. IT Vidya exists to
+              support that learning — openly, honestly and for everyone.
             </p>
           </div>
           <ul className="grid gap-px overflow-hidden rounded-2xl border border-line-soft bg-line-soft sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
@@ -203,14 +202,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Eight learning worlds */}
+      {/* Eight learning domains */}
       <section aria-labelledby="worlds-title" className="container-page py-20 lg:py-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
             id="worlds-title"
-            eyebrow="Eight learning worlds"
+            eyebrow="Eight learning domains"
             title="Every part of life is a place to learn."
-            intro="Eight interconnected domains, from the inner life of a single person to the shared life of communities. Begin anywhere — each one leads to the others."
+            intro="From the inner life of one person to the shared life of communities. Begin anywhere — each domain leads to the others."
           />
           <Link href="/explore" className="btn btn-secondary shrink-0 self-start md:self-auto">
             See how they connect
@@ -232,7 +231,7 @@ export default function HomePage() {
             id="journeys-title"
             eyebrow="Learning journeys"
             title="Guided paths for steady, reflective learning."
-            intro="Each journey has five steps, with readings, reflection prompts and practical exercises. Go at your own pace — alone, with a friend or with a study circle."
+            intro="Each journey has five steps, with readings, reflection questions and practical exercises. Go at your own pace — alone, with a friend or in a study circle."
           />
           <ul className="mt-12 grid gap-6 lg:grid-cols-3">
             {journeys.map((j, i) => (
@@ -273,7 +272,7 @@ export default function HomePage() {
             id="cycle-title"
             eyebrow="How we learn"
             title="Understanding grows in cycles."
-            intro="Reading alone rarely changes us. At IT Vidya, every resource invites a fuller movement — from exploration to understanding, reflection, application and sharing."
+            intro="Reading alone rarely changes us. Every resource also asks you to reflect on what you read, try it in daily life and share what you find."
             align="center"
           />
           <div className="mt-14">
@@ -335,7 +334,7 @@ export default function HomePage() {
             know, carefully and generously.
           </p>
           <Link href="/contribute" className="btn mt-9 bg-white text-forest-deep hover:bg-turmeric-soft">
-            Share What You Know <ArrowRight />
+            Share what you know <ArrowRight />
           </Link>
         </div>
       </section>

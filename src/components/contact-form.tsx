@@ -1,15 +1,40 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { CONTACT_TOPICS, validateContact, type ContactErrors, type ContactFields } from "@/lib/contact";
+import { CONTACT_TOPICS, PROPOSAL_KEY, validateContact, type ContactErrors, type ContactFields } from "@/lib/contact";
 
 const EMPTY: ContactFields = { name: "", email: "", phone: "", topic: "", message: "" };
 
+/** Links across the site can preselect a topic, name a resource, or bring in a prepared proposal. */
+function prefill(params: { get(name: string): string | null }) {
+  const draft = { ...EMPTY };
+  const topic = params.get("topic")?.toLowerCase();
+  if (topic) draft.topic = CONTACT_TOPICS.find((t) => t.toLowerCase().startsWith(topic)) ?? "";
+  const about = params.get("about");
+  if (about && /^[a-z0-9-]{1,100}$/.test(about)) draft.message = `About this page: /knowledge/${about}\n\n`;
+  let spent = 0;
+  if (params.get("from") === "proposal") {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(PROPOSAL_KEY) ?? "{}");
+      draft.name = saved.name ?? "";
+      draft.email = saved.email ?? "";
+      draft.message = saved.message ?? "";
+      spent = saved.spent ?? 0;
+    } catch {
+      // Nothing saved, or storage is blocked: start with an empty form.
+    }
+  }
+  return { draft, spent };
+}
+
 export function ContactForm() {
+  const params = useSearchParams();
+  const [initial] = useState(() => prefill(params));
   const formId = useId();
   const loadedAt = useRef(0);
   const resultRef = useRef<HTMLDivElement>(null);
-  const [draft, setDraft] = useState<ContactFields>(EMPTY);
+  const [draft, setDraft] = useState<ContactFields>(initial.draft);
   const [homepage, setHomepage] = useState("");
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -42,13 +67,19 @@ export function ContactForm() {
         body: JSON.stringify({
           ...checked.fields,
           homepage,
-          elapsed: performance.now() - loadedAt.current,
+          // Time spent on the proposal form counts, so sending a prepared proposal quickly is not taken for spam.
+          elapsed: performance.now() - loadedAt.current + initial.spent,
           page: window.location.pathname,
           referrer: document.referrer,
         }),
       });
       const data = await res.json();
       if (data.errors) setErrors(data.errors);
+      if (res.ok && data.ok) {
+        try {
+          sessionStorage.removeItem(PROPOSAL_KEY);
+        } catch {}
+      }
       setStatus(res.ok && data.ok ? "sent" : data.errors ? "idle" : "failed");
     } catch {
       setStatus("failed");
@@ -116,6 +147,7 @@ export function ContactForm() {
         <label htmlFor={`${formId}-message`} className={label}>
           Message <span aria-hidden="true">*</span>
         </label>
+        <p className="mt-1 text-sm text-muted">Up to 5,000 characters.</p>
         <textarea id={`${formId}-message`} className={`${field} min-h-36`} value={draft.message} onChange={set("message")} required {...invalid("message")} />
       </div>
 
@@ -150,6 +182,12 @@ export function ContactForm() {
           {status === "sending" && "Sending your message…"}
         </p>
       </div>
+      <p className="text-sm text-muted">
+        We use your details only to reply.{" "}
+        <a href="#privacy" className="link-quiet text-forest">
+          How we handle your message
+        </a>
+      </p>
     </form>
   );
 }

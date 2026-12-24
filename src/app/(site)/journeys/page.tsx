@@ -7,14 +7,14 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Learning Journeys",
   description:
-    "Three guided, five-step learning journeys on self and relationships, learning and thinking, and coexistence in nature and society — with readings, reflection prompts and practical exercises.",
+    "Three guided, five-step learning journeys on self and relationships, learning and thinking, and coexistence in nature and society — with readings, reflection questions and practical exercises.",
   path: "/journeys",
 });
 
 const howItWorks = [
   {
     title: "Five steps, one rhythm",
-    text: "Each step pairs one or two readings with reflection prompts and a practical exercise. Most people take about a week per step.",
+    text: "Each step pairs one or two readings with reflection questions and a practical exercise. Plan on about a week per step.",
   },
   {
     title: "Self-paced and free",
@@ -22,11 +22,11 @@ const howItWorks = [
   },
   {
     title: "Better together",
-    text: "Journeys work well with a friend, family or study circle. Meet after each step to share reflections.",
+    text: "You can go alone, but journeys also work well with a friend, family or study circle. Meet after each step to share reflections.",
   },
   {
     title: "No certificates",
-    text: "Journeys are exploratory, not credentials. The evidence of completion is in your own understanding and practice.",
+    text: "Journeys are exploratory, not credentials. What matters is what you understand and practise.",
   },
 ];
 
@@ -80,10 +80,14 @@ export default function JourneysPage() {
         </Notice>
         <p className="mt-8 text-center text-ink-soft">
           Facilitators and educators: you are welcome to use these journeys with groups.{" "}
-          <Link href="/contribute" className="link-quiet text-forest">
+          <Link href="/contact?topic=educator" className="link-quiet text-forest">
             Tell us how it went
           </Link>{" "}
-          or propose a new journey.
+          or{" "}
+          <Link href="/contribute?type=journey#proposal" className="link-quiet text-forest">
+            propose a new journey
+          </Link>
+          .
         </p>
       </section>
     </>

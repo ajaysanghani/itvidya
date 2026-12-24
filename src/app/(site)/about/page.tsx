@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 });
 
 const isList = [
-  "A lifelong learning space for understanding oneself, relationships, nature and society",
+  "A free place to learn about oneself, relationships, nature and society, at any age",
   "A knowledge commons that learners, educators and contributors build together",
   "Plural — drawing on Indian and world traditions, the sciences and lived experience",
   "Honest about what is known, what is interpreted and what is still open",
@@ -50,7 +50,7 @@ const approach = [
   },
   {
     title: "Practical",
-    text: "Every resource ends with reflection and application, because understanding shows itself in living.",
+    text: "Every resource includes reflection questions and a practical exercise, because understanding shows itself in living.",
   },
 ];
 
@@ -59,7 +59,7 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About IT Vidya"
-        title="A learning commons for the whole of life."
+        title="A knowledge commons for the whole of life."
         lead={<p>{site.statement}</p>}
       />
 
@@ -72,8 +72,7 @@ export default function AboutPage() {
         </div>
         <div className="prose-body lg:col-span-7">
           <p>
-            Schools and universities teach a great deal, but some of the most important things in life are rarely taught
-            anywhere: how to understand ourselves, how to live well with others, how our lives connect to nature and
+            Schools and universities teach a great deal, but they leave much of life to chance: how to understand ourselves, how to live well with others, how our lives connect to nature and
             society, and how to contribute to a prosperity that is shared.
           </p>
           <p>
@@ -199,9 +198,9 @@ export default function AboutPage() {
           </div>
           <div className="space-y-4 text-ink-soft lg:col-span-7">
             <p>
-              Version 1 is a static website with eight learning domains, an initial library of {getResources().length}{" "}
-              knowledge resources and three learning journeys. There are no accounts, no payments and no tracking of
-              individual learners.
+              Version 1 has eight learning domains, an initial library of {getResources().length}{" "}
+              resources and three learning journeys. It is free to use, with no accounts and no tracking of individual
+              learners.
             </p>
             <p>
               The initial resources were drafted with AI assistance by the IT Vidya Editorial Team and are clearly
@@ -209,7 +208,7 @@ export default function AboutPage() {
               correct and extend them.
             </p>
             <p>
-              Future versions may add more domains of content, translations, community contributions and tools for
+              Future versions may add more resources, translations, community contributions and tools for
               facilitators. We will add them carefully, guided by our{" "}
               <Link href="/principles" className="link-quiet text-forest">
                 Knowledge Commons Principles

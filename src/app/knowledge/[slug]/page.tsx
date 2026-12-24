@@ -76,7 +76,7 @@ export default async function ResourcePage({ params }: PageProps<"/knowledge/[sl
     { id: "key-ideas", label: "Key ideas" },
     ...r.sections.map((s) => ({ id: sectionId(s.heading), label: s.heading })),
     { id: "reflect", label: "Reflection questions" },
-    { id: "apply", label: "Suggested application" },
+    { id: "apply", label: "Practical exercise" },
     ...(r.references?.length ? [{ id: "further-reading", label: "Further reading" }] : []),
     { id: "about-this-resource", label: "About this resource" },
   ];
@@ -267,7 +267,7 @@ export default async function ResourcePage({ params }: PageProps<"/knowledge/[sl
 
           {/* Apply */}
           <section id="apply" aria-labelledby="apply-title" className="mt-10 scroll-mt-28 rounded-[1.5rem] border border-line bg-card px-6 py-8 sm:px-10">
-            <p className="eyebrow">Suggested application</p>
+            <p className="eyebrow">Practical exercise</p>
             <h2 id="apply-title" className="mt-2 text-2xl font-medium sm:text-3xl">
               {r.application.title}
             </h2>
@@ -366,7 +366,7 @@ export default async function ResourcePage({ params }: PageProps<"/knowledge/[sl
             </dl>
             <p className="mt-5 border-t border-line-soft pt-4 text-ink-soft">
               Spotted an error, an unfair summary or a missing perspective?{" "}
-              <Link href={`/contribute?type=correction&resource=${r.slug}#proposal`} className="link-quiet font-semibold text-forest">
+              <Link href={`/contact?topic=correction&about=${r.slug}`} className="link-quiet font-semibold text-forest">
                 Suggest a correction
               </Link>
               .

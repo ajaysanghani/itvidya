@@ -78,11 +78,12 @@ export const principles: Principle[] = [
     id: "privacy",
     title: "Privacy",
     statement:
-      "Learning should not require surveillance. Version 1 of IT Vidya has no accounts and no tracking of individual learners. The only personal data we receive is what people choose to send us.",
+      "Learning should not require surveillance. Version 1 of IT Vidya has no accounts and no tracking of individual learners. We ask for personal details only when you choose to write to us.",
     practice: [
       "Journey progress, if you mark it, is stored only in your own browser.",
-      "Messages sent through our Contact Us form are stored in our Notion workspace and used only to reply.",
-      "The contribution proposal form sends nothing; it only prepares text for you to send yourself.",
+      "Messages sent through our contact form are stored in our Notion workspace and used only to reply.",
+      "With each message we also store the page it was sent from and, if your browser shares it, the page that led you to our site.",
+      "The proposal form sends nothing by itself. It prepares text that you can check and send through our contact form.",
       "Any future analytics or data collection will be disclosed here before it is introduced.",
     ],
   },

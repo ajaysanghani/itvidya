@@ -2,7 +2,7 @@
 
 **Understand Yourself. Understand Life. Think Integrally.**
 
-IT Vidya (ITVidya.com) is a lifelong learning commons for inner transformation, integral thinking and whole-life learning. This repository contains Version 1: a content-driven website of pre-rendered pages.
+IT Vidya (ITVidya.com) is a knowledge commons for inner transformation, integral thinking and lifelong learning about every part of life. This repository contains Version 1: a content-driven website of pre-rendered pages.
 
 > **IT = Inner Transformation · Integral Thinking.** *Vidyā* is Sanskrit for knowledge that illuminates. IT Vidya is not an information-technology education site.
 
@@ -14,7 +14,7 @@ IT Vidya (ITVidya.com) is a lifelong learning commons for inner transformation, 
 | Explore Knowledge (integral map, search, domain & tag filters) | `/explore` |
 | Eight domain pages | `/domains/{self,relationships,nature,philosophy,learning,society,work,community}` |
 | Learning journeys | `/journeys`, `/journeys/[slug]` (3 journeys × 5 steps) |
-| Knowledge resources | `/knowledge` (A–Z index), `/knowledge/[slug]` (24 resources) |
+| Knowledge resources | `/knowledge` (index by domain), `/knowledge/[slug]` (24 resources) |
 | About, Contribute, Principles, Contact | `/about`, `/contribute`, `/principles`, `/contact` |
 | SaSarjan ecosystem (shared package) | `/ecosystem` |
 | SEO | `/sitemap.xml`, `/robots.txt`, Open Graph images, JSON-LD |
@@ -60,7 +60,7 @@ Copy `.env.example` to `.env.local` and adjust:
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical URLs, Open Graph, sitemap and robots. Defaults to `https://itvidya.com`. |
 | `NOTION_TOKEN` | Secret of the Notion integration that saves Contact Us messages. Server only. |
 | `NOTION_LEADS_DATABASE_ID` | The Notion database that receives them. Server only. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | A real, monitored address. **Leave unset until one exists.** When unset, the Contact page and Contribute form show a clearly labelled placeholder and never claim anything was sent. When set, the proposal form offers "Open in email app". |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | A real, monitored address. **Leave unset until one exists.** When unset, no address is shown. When set, it appears on the Contact and Contribute pages, and the proposal form also offers "Open in email app". |
 
 The `NEXT_PUBLIC_` values are read at build time, so rebuild after changing them.
 
@@ -82,6 +82,8 @@ The form on `/contact` posts to `/api/contact`, which adds a row to our common N
 | `Type` | Select | Always `Contact` |
 | `Website` | Select | Always `itvidya.com` |
 | `Message` | Text | Topic, message, then the page path and referrer |
+
+Links can prefill the form: `/contact?topic=correction&about=<resource-slug>`. The proposal form on `/contribute` hands its text over in the same way, for the visitor to check and send.
 
 If a setting is missing or Notion refuses the row, the visitor sees an error and the reason is written to the server log.
 

@@ -16,10 +16,10 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://itvidya.com").replace(/\/$/, ""),
   headline: "Understand Yourself. Understand Life. Think Integrally.",
   statement:
-    "A lifelong learning space for inner transformation, integral thinking and the exploration of all aspects of life.",
+    "A knowledge commons for inner transformation, integral thinking and lifelong learning about every part of life.",
   tagline: "Learn Deeply. Live Consciously. Contribute Meaningfully.",
   description:
-    "IT Vidya — the learning of Inner Transformation and Integral Thinking. A lifelong learning commons exploring the self, relationships, nature, society and collective prosperity.",
+    "IT Vidya is a free knowledge commons for Inner Transformation and Integral Thinking: lifelong learning about the self, relationships, nature, society and collective prosperity.",
   locale: "en_IN",
   /**
    * Contact channel. Leave NEXT_PUBLIC_CONTACT_EMAIL unset until a real,
@@ -57,9 +57,9 @@ export const mainNav = [
 export const footerNav = [
   { href: "/about", label: "About" },
   { href: "/explore", label: "Explore" },
-  { href: "/journeys", label: "Journeys" },
+  { href: "/journeys", label: "Learning Journeys" },
   { href: "/knowledge", label: "Knowledge Library" },
   { href: "/contribute", label: "Contribute" },
   { href: "/principles", label: "Principles" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact us" },
 ] as const;

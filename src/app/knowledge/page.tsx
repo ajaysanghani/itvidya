@@ -5,8 +5,8 @@ import { formatLabels, getDomains, getResourcesForDomain, readingMinutes } from 
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Knowledge Library Index",
-  description: "A complete index of IT Vidya knowledge resources, organised by learning domain.",
+  title: "Knowledge Library",
+  description: "Every resource in the IT Vidya knowledge library, organised by learning domain.",
   path: "/knowledge",
 });
 
@@ -16,10 +16,10 @@ export default function KnowledgeIndexPage() {
     <>
       <PageHeader
         eyebrow="Knowledge library"
-        title="Library index"
+        title="Every resource, by domain."
         lead={
           <p>
-            Every published resource, organised by domain. To search or filter by topic, use{" "}
+            Essays, primers, guides and practices from all eight learning domains. To search or filter by topic, use{" "}
             <Link href="/explore#library" className="link-quiet text-forest">
               Explore
             </Link>

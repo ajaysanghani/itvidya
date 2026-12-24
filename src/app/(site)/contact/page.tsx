@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { ContactChannel } from "@/components/contact-channel";
 import { ContactForm } from "@/components/contact-form";
 import { PageHeader } from "@/components/ui";
@@ -14,22 +15,22 @@ export const metadata = pageMetadata({
 
 const topics = [
   {
-    title: "Questions and feedback",
+    title: "Question or feedback",
     text: "Anything about IT Vidya, its content or its approach.",
   },
   {
-    title: "Corrections",
-    text: "Errors, unfair summaries or missing perspectives. Including the page link helps us find it quickly.",
+    title: "Correction",
+    text: "Errors, unfair summaries or missing perspectives. Please include the page link.",
   },
   {
-    title: "Contributions and reviews",
-    text: "For detailed proposals, the contribution form helps you structure your idea.",
+    title: "Contribution or review",
+    text: "Offer to review content, or share an idea. For a detailed idea, prepare a proposal first.",
     href: "/contribute#proposal",
     cta: "Prepare a proposal",
   },
   {
-    title: "Educators and facilitators",
-    text: "Using IT Vidya with a group? We would love to hear how it went.",
+    title: "Educator or facilitator",
+    text: "Used IT Vidya with a class or study circle? Tell us how it went.",
   },
 ];
 
@@ -41,7 +42,8 @@ export default function ContactPage() {
         title="We would love to hear from you."
         lead={
           <p>
-            Questions, corrections, ideas and offers of help are all welcome. Every message is read by the IT Vidya team.
+            Questions, corrections, ideas and offers of help are all welcome. We are at an early stage, so replies may
+            take time.
           </p>
         }
       />
@@ -51,9 +53,11 @@ export default function ContactPage() {
             Send us a message
           </h2>
           <p className="mt-2 mb-6 text-ink-soft">
-            Fill in the form below. Your message goes straight to the IT Vidya team&rsquo;s inbox in Notion.
+            Your message goes to the IT Vidya team. Fields marked * are required.
           </p>
-          <ContactForm />
+          <Suspense fallback={<p className="card min-h-[36rem] p-6 text-ink-soft sm:p-8">Loading the contact form…</p>}>
+            <ContactForm />
+          </Suspense>
         </section>
 
         <aside className="space-y-8 lg:col-span-5" aria-label="About contacting IT Vidya">
@@ -76,11 +80,12 @@ export default function ContactPage() {
 
           {site.contact.email && <ContactChannel />}
 
-          <div className="rounded-2xl bg-forest-soft/60 p-6 text-[0.98rem] text-ink-soft">
+          <div id="privacy" className="scroll-mt-28 rounded-2xl bg-forest-soft/60 p-6 text-[0.98rem] text-ink-soft">
             <h2 className="text-lg font-medium text-ink">Your privacy</h2>
             <p className="mt-2">
-              Messages sent through our form are stored in our Notion workspace and used only to reply. Please
-              don&rsquo;t include sensitive personal information. See our{" "}
+              Messages sent through our form are stored in our Notion workspace and used only to reply. With each
+              message we also store the page it was sent from and, if your browser shares it, the page that led you to our
+              site. Please don&rsquo;t include sensitive personal information. See our{" "}
               <Link href="/principles#privacy" className="link-quiet text-forest">
                 privacy principle
               </Link>

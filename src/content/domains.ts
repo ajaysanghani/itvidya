@@ -164,7 +164,7 @@ export const domains: Domain[] = [
       "What do I take for granted that another tradition would question?",
     ],
     practice: {
-      title: "Steelman a view you disagree with",
+      title: "Make the best case for a view you reject",
       duration: "30 minutes",
       steps: [
         "Pick a philosophical or ethical position you find unconvincing.",
@@ -236,7 +236,7 @@ export const domains: Domain[] = [
       "Justice and fairness are questions every community must work out, again and again.",
     ],
     subtopics: [
-      { title: "Society and civilization", description: "How human societies form, persist and transform." },
+      { title: "Society and civilisation", description: "How human societies form, persist and transform." },
       { title: "Economics", description: "Production, exchange and distribution — and their purposes." },
       { title: "Justice", description: "Competing ideas of fairness, rights and desert." },
       { title: "Governance", description: "How decisions are made at every scale, from family to nation." },

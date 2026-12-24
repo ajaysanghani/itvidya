@@ -152,7 +152,7 @@ export function ExploreBrowser({ resources, domains, tags }: Props) {
         </fieldset>
 
         <fieldset className="mt-5">
-          <legend className="text-sm font-semibold text-ink">Topic tags</legend>
+          <legend className="text-sm font-semibold text-ink">Topics</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {visibleTags.map((t) => (
               <button
@@ -173,7 +173,7 @@ export function ExploreBrowser({ resources, domains, tags }: Props) {
                 aria-expanded={showAllTags}
                 onClick={() => setShowAllTags((v) => !v)}
               >
-                {showAllTags ? "Show fewer tags" : `Show all ${tags.length} tags`}
+                {showAllTags ? "Show fewer topics" : `Show all ${tags.length} topics`}
               </button>
             )}
           </div>
@@ -185,7 +185,7 @@ export function ExploreBrowser({ resources, domains, tags }: Props) {
           <strong className="font-semibold text-ink">{results.length}</strong>{" "}
           {results.length === 1 ? "resource" : "resources"}
           {domainName && <> in {domainName}</>}
-          {tag && <> tagged “{tag}”</>}
+          {tag && <> on “{tag}”</>}
           {query.trim() && <> matching “{query.trim()}”</>}
         </p>
         {hasFilters && (

@@ -1,7 +1,8 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useId, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { PROPOSAL_KEY } from "@/lib/contact";
 
 const TYPES = [
   { value: "resource", label: "A new knowledge resource" },
@@ -60,6 +61,8 @@ function compose(d: Draft, typeLabel: string, domainLabel: string) {
 
 export function ProposalForm({ contactEmail, domains, resourceTitles }: Props) {
   const params = useSearchParams();
+  const router = useRouter();
+  const loadedAt = useRef(0);
   const formId = useId();
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -81,7 +84,11 @@ export function ProposalForm({ contactEmail, domains, resourceTitles }: Props) {
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
   const [text, setText] = useState<string | null>(null);
-  const [copied, setCopied] = useState<"idle" | "done" | "failed">("idle");
+  const [copied, setCopied] = useState<"idle" | "done" | "failed" | "blocked">("idle");
+
+  useEffect(() => {
+    loadedAt.current = performance.now();
+  }, []);
 
   const set = (k: keyof Draft) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setDraft((d) => ({ ...d, [k]: e.target.value }));
@@ -115,6 +122,18 @@ export function ProposalForm({ contactEmail, domains, resourceTitles }: Props) {
     }
   };
 
+  // Hand the text to the contact form, where the visitor checks it and sends it.
+  const continueToContact = () => {
+    try {
+      const spent = performance.now() - loadedAt.current;
+      sessionStorage.setItem(PROPOSAL_KEY, JSON.stringify({ name: draft.name, email: draft.email, message: text, spent }));
+      router.push("/contact?topic=contribution&from=proposal");
+    } catch {
+      // Storage is blocked: copying the text by hand still works.
+      setCopied("blocked");
+    }
+  };
+
   const download = () => {
     if (!text) return;
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
@@ -139,8 +158,8 @@ export function ProposalForm({ contactEmail, domains, resourceTitles }: Props) {
     <div>
       <form onSubmit={onSubmit} noValidate aria-describedby={`${formId}-about`} className="grid gap-6">
         <p id={`${formId}-about`} className="rounded-xl bg-forest-soft/60 px-4 py-3 text-sm text-forest-deep">
-          This form does not send anything. It helps you prepare a well-structured proposal, which you can then{" "}
-          {contactEmail ? "send by email or copy" : "copy into our Contact Us form or download"} yourself.
+          This form does not send anything yet. It prepares a clear proposal, which you can check and then send through our
+          contact form. Fields marked * are required.
         </p>
 
         <div className="grid gap-6 sm:grid-cols-2">
@@ -281,26 +300,19 @@ export function ProposalForm({ contactEmail, domains, resourceTitles }: Props) {
           <h3 id={`${formId}-result`} className="text-xl font-medium">
             Your proposal is ready to send
           </h3>
-          {contactEmail ? (
-            <p className="mt-2 text-ink-soft">
-              Nothing has been sent yet. Open it in your email app to send it to {contactEmail}, or copy the text.
-            </p>
-          ) : (
-            <p className="mt-2 text-ink-soft">
-              <strong className="font-semibold text-ink">Nothing has been sent yet.</strong> Copy the text below, then paste
-              it into our{" "}
-              <a href="/contact" className="link-quiet text-forest">
-                Contact Us form
-              </a>{" "}
-              and choose the topic &ldquo;Contribution or review&rdquo;.
-            </p>
-          )}
+          <p className="mt-2 text-ink-soft">
+            <strong className="font-semibold text-ink">Nothing has been sent yet.</strong> Continue to our contact form, where
+            your proposal will be filled in for you to check and send. You can also keep a copy.
+          </p>
           <pre className="mt-5 max-h-80 overflow-auto rounded-xl border border-line-soft bg-card p-4 font-sans text-sm whitespace-pre-wrap text-ink-soft">
             {text}
           </pre>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <button type="button" className="btn btn-primary" onClick={continueToContact}>
+              Continue to the contact form
+            </button>
             {mailto && (
-              <a href={mailto} className="btn btn-primary">
+              <a href={mailto} className="btn btn-secondary">
                 Open in email app
               </a>
             )}
@@ -313,6 +325,7 @@ export function ProposalForm({ contactEmail, domains, resourceTitles }: Props) {
           </div>
           <p className="mt-3 text-sm text-muted" role="status" aria-live="polite">
             {copied === "done" && "Copied to your clipboard."}
+            {copied === "blocked" && "Your browser blocked this step — please copy the text and paste it into the form on our Contact page."}
             {copied === "failed" && "Copying was blocked by your browser — please select the text above and copy it manually."}
           </p>
         </div>

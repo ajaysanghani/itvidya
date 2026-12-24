@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/journeys/[slug]">
   if (!j) return {};
   return pageMetadata({
     title: j.title,
-    description: `${j.subtitle} A free, self-paced learning journey in five steps, with readings, reflection prompts and practical exercises.`,
+    description: `${j.subtitle} A free, self-paced learning journey in five steps, with readings, reflection questions and practical exercises.`,
     path: `/journeys/${j.slug}`,
   });
 }
@@ -140,7 +140,7 @@ export default async function JourneyPage({ params }: PageProps<"/journeys/[slug
                 <div className="mt-10 grid gap-5 md:grid-cols-2">
                   <section aria-labelledby={`reflect-${i}`} className="rounded-2xl bg-forest p-6 text-white">
                     <h3 id={`reflect-${i}`} className="text-xl font-medium text-white">
-                      Reflection prompts
+                      Reflection questions
                     </h3>
                     <ul className="mt-4 space-y-3">
                       {step.reflectionPrompts.map((p) => (

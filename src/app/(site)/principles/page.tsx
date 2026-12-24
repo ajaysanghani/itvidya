@@ -17,7 +17,7 @@ export default function PrinciplesPage() {
     <>
       <PageHeader
         eyebrow="Knowledge commons principles"
-        title="How we hold knowledge in common."
+        title="How we care for shared knowledge."
         lead={
           <p>
             A commons only works when its people share an understanding of how to care for it. These ten principles guide
@@ -93,7 +93,7 @@ export default function PrinciplesPage() {
 
           <p className="pt-4 text-ink-soft">
             Have a suggestion for these principles?{" "}
-            <Link href="/contribute?type=principles#proposal" className="link-quiet text-forest">
+            <Link href="/contact?topic=question" className="link-quiet text-forest">
               Share it with us
             </Link>
             .

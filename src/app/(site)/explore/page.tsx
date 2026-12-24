@@ -24,7 +24,7 @@ export default function ExplorePage() {
     <>
       <PageHeader
         eyebrow="Explore knowledge"
-        title="Eight worlds of learning, woven together."
+        title="Eight learning domains, woven together."
         lead={
           <p>
             Every domain connects to the others. Understanding yourself changes how you relate to people; how we relate
@@ -76,7 +76,7 @@ export default function ExplorePage() {
               <p>
                 Filter by domain or topic, or search the full text. Prefer a simple list?{" "}
                 <Link href="/knowledge" className="link-quiet text-forest">
-                  See the A–Z library index
+                  See every resource by domain
                 </Link>
                 .
               </p>
@@ -109,7 +109,7 @@ export default function ExplorePage() {
           id="explore-journeys"
           eyebrow="Prefer a guided path?"
           title="Follow a learning journey."
-          intro="Five steps, each pairing reading with reflection and practice."
+          intro="Five steps, each with readings, reflection questions and a practical exercise."
         />
         <ul className="mt-10 grid gap-6 lg:grid-cols-3">
           {getJourneys().map((j, i) => (

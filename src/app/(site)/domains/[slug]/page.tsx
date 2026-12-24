@@ -175,7 +175,7 @@ export default async function DomainPage({ params }: PageProps<"/domains/[slug]"
       <section aria-labelledby="practice-title" className="container-page">
         <div className="grid gap-8 rounded-[2rem] border border-line-soft bg-card p-8 sm:p-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="eyebrow">Practical reflection</p>
+            <p className="eyebrow">Practical exercise</p>
             <h2 id="practice-title" className="mt-3 text-3xl leading-tight font-medium">
               {domain.practice.title}
             </h2>
@@ -220,8 +220,7 @@ export default async function DomainPage({ params }: PageProps<"/domains/[slug]"
         ) : (
           <div className="mt-8 rounded-2xl border border-dashed border-line p-8 text-center">
             <p className="text-ink-soft">
-              No guided journey focuses on this domain yet. Its resources appear in other journeys, and new journeys are
-              being planned.
+              No learning journey focuses on this domain yet.
             </p>
             <Link href="/journeys" className="btn btn-secondary mt-5">
               See all journeys
@@ -257,7 +256,7 @@ export default async function DomainPage({ params }: PageProps<"/domains/[slug]"
               Do you know this domain well?
             </h2>
             <p className="mt-2 max-w-xl text-ink-soft">
-              Researchers, practitioners, teachers and thoughtful learners can propose resources, suggest corrections or
+              Educators, researchers, practitioners and thoughtful learners can propose resources, suggest corrections or
               offer to review content in {domain.title}.
             </p>
           </div>

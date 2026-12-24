@@ -7,6 +7,9 @@ export const CONTACT_TOPICS = [
   "Educator or facilitator",
 ] as const;
 
+/** Where the proposal form leaves its text (this browser tab only) for the contact form to pick up. */
+export const PROPOSAL_KEY = "itvidya:proposal";
+
 /** Forms sent sooner than this after loading are treated as spam. */
 export const MIN_FILL_MS = 3000;
 
