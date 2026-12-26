@@ -8,12 +8,11 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "check:brand": "node scripts/check-brand.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/source-sans-3": "^5.3.1",
-    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource/tiro-devanagari-hindi": "^5.3.1",
     "@sasarjan/web-core": "0.3.1",
     "next": "16.4.6",
     "react": "19.3.0",

@@ -64,7 +64,6 @@ for (const [from, { links }] of pages) {
     const n = normalise(href, from);
     if (!n || !n.hash || n.path.startsWith("/_next/")) continue;
     const target = pages.get(n.path);
-    // Journey step anchors (#step-N, #completion) are rendered by the step navigator.
     if (target && !target.ids.has(n.hash)) failures.push(`missing #${n.hash} on ${n.path} (linked from ${from})`);
   }
 }
