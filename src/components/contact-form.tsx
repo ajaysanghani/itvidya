@@ -2,39 +2,26 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { CONTACT_TOPICS, PROPOSAL_KEY, validateContact, type ContactErrors, type ContactFields } from "@/lib/contact";
+import { CONTACT_TOPICS, validateContact, type ContactErrors, type ContactFields } from "@/lib/contact";
 
-const EMPTY: ContactFields = { name: "", email: "", phone: "", topic: "", message: "" };
-
-/** Links across the site can preselect a topic, name a resource, or bring in a prepared proposal. */
-function prefill(params: { get(name: string): string | null }) {
-  const draft = { ...EMPTY };
-  const topic = params.get("topic")?.toLowerCase();
-  if (topic) draft.topic = CONTACT_TOPICS.find((t) => t.toLowerCase().startsWith(topic)) ?? "";
-  const about = params.get("about");
-  if (about && /^[a-z0-9-]{1,100}$/.test(about)) draft.message = `About this page: /knowledge/${about}\n\n`;
-  let spent = 0;
-  if (params.get("from") === "proposal") {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(PROPOSAL_KEY) ?? "{}");
-      draft.name = saved.name ?? "";
-      draft.email = saved.email ?? "";
-      draft.message = saved.message ?? "";
-      spent = saved.spent ?? 0;
-    } catch {
-      // Nothing saved, or storage is blocked: start with an empty form.
-    }
-  }
-  return { draft, spent };
+/** The first topic is chosen to begin with. A link can choose another: /contact?topic=study */
+function firstDraft(topic: string | null): ContactFields {
+  const asked = topic?.toLowerCase();
+  return {
+    name: "",
+    email: "",
+    phone: "",
+    topic: (asked && CONTACT_TOPICS.find((t) => t.toLowerCase().startsWith(asked))) || CONTACT_TOPICS[0],
+    message: "",
+  };
 }
 
 export function ContactForm() {
   const params = useSearchParams();
-  const [initial] = useState(() => prefill(params));
   const formId = useId();
   const loadedAt = useRef(0);
   const resultRef = useRef<HTMLDivElement>(null);
-  const [draft, setDraft] = useState<ContactFields>(initial.draft);
+  const [draft, setDraft] = useState<ContactFields>(() => firstDraft(params.get("topic")));
   const [homepage, setHomepage] = useState("");
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
@@ -67,28 +54,19 @@ export function ContactForm() {
         body: JSON.stringify({
           ...checked.fields,
           homepage,
-          // Time spent on the proposal form counts, so sending a prepared proposal quickly is not taken for spam.
-          elapsed: performance.now() - loadedAt.current + initial.spent,
+          elapsed: performance.now() - loadedAt.current,
           page: window.location.pathname,
           referrer: document.referrer,
         }),
       });
       const data = await res.json();
       if (data.errors) setErrors(data.errors);
-      if (res.ok && data.ok) {
-        try {
-          sessionStorage.removeItem(PROPOSAL_KEY);
-        } catch {}
-      }
       setStatus(res.ok && data.ok ? "sent" : data.errors ? "idle" : "failed");
     } catch {
       setStatus("failed");
     }
   };
 
-  const field = "mt-1.5 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base text-ink placeholder:text-muted focus:border-teal focus:outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-turmeric";
-  const label = "text-sm font-semibold text-ink";
-  const alert = "rounded-xl border border-clay/40 bg-[#f7e7e1] px-4 py-3 text-sm text-[#7f3a26]";
   const problems = Object.values(errors);
   const invalid = (k: keyof ContactFields) => ({
     "aria-invalid": errors[k] ? true : undefined,
@@ -97,43 +75,30 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div ref={resultRef} tabIndex={-1} role="status" className="card p-6 focus:outline-none sm:p-8">
-        <h3 className="text-2xl font-medium">Thank you. Your message has been sent.</h3>
-        <p className="mt-3 text-ink-soft">Any reply will come to the email address you gave.</p>
+      <div ref={resultRef} tabIndex={-1} role="status">
+        <p>Thank you. Your message has been sent.</p>
+        <p>Any reply will come to the email address you gave.</p>
       </div>
     );
   }
 
   return (
-    <form method="post" onSubmit={onSubmit} noValidate aria-busy={status === "sending"} className="card grid gap-6 p-6 sm:p-8">
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form method="post" onSubmit={onSubmit} noValidate aria-busy={status === "sending"} className="form">
+      <div className="form-pair">
         <div>
-          <label htmlFor={`${formId}-name`} className={label}>
-            Your name <span aria-hidden="true">*</span>
-          </label>
-          <input id={`${formId}-name`} className={field} value={draft.name} onChange={set("name")} autoComplete="name" required {...invalid("name")} />
+          <label htmlFor={`${formId}-name`}>Your name</label>
+          <input id={`${formId}-name`} className="field" value={draft.name} onChange={set("name")} autoComplete="name" required {...invalid("name")} />
         </div>
         <div>
-          <label htmlFor={`${formId}-email`} className={label}>
-            Email <span aria-hidden="true">*</span>
-          </label>
-          <input id={`${formId}-email`} type="email" className={field} value={draft.email} onChange={set("email")} autoComplete="email" required {...invalid("email")} />
+          <label htmlFor={`${formId}-email`}>Email</label>
+          <input id={`${formId}-email`} type="email" className="field" value={draft.email} onChange={set("email")} autoComplete="email" required {...invalid("email")} />
         </div>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="form-pair">
         <div>
-          <label htmlFor={`${formId}-phone`} className={label}>
-            Phone <span className="font-normal text-muted">(optional)</span>
-          </label>
-          <input id={`${formId}-phone`} type="tel" className={field} value={draft.phone} onChange={set("phone")} autoComplete="tel" {...invalid("phone")} />
-        </div>
-        <div>
-          <label htmlFor={`${formId}-topic`} className={label}>
-            Topic <span aria-hidden="true">*</span>
-          </label>
-          <select id={`${formId}-topic`} className={field} value={draft.topic} onChange={set("topic")} required {...invalid("topic")}>
-            <option value="">Choose a topic</option>
+          <label htmlFor={`${formId}-topic`}>Topic</label>
+          <select id={`${formId}-topic`} className="field" value={draft.topic} onChange={set("topic")} required {...invalid("topic")}>
             {CONTACT_TOPICS.map((t) => (
               <option key={t} value={t}>
                 {t}
@@ -141,14 +106,15 @@ export function ContactForm() {
             ))}
           </select>
         </div>
+        <div>
+          <label htmlFor={`${formId}-phone`}>Phone (optional)</label>
+          <input id={`${formId}-phone`} type="tel" className="field" value={draft.phone} onChange={set("phone")} autoComplete="tel" {...invalid("phone")} />
+        </div>
       </div>
 
       <div>
-        <label htmlFor={`${formId}-message`} className={label}>
-          Message <span aria-hidden="true">*</span>
-        </label>
-        <p className="mt-1 text-sm text-muted">Up to 5,000 characters.</p>
-        <textarea id={`${formId}-message`} className={`${field} min-h-36`} value={draft.message} onChange={set("message")} required {...invalid("message")} />
+        <label htmlFor={`${formId}-message`}>Message</label>
+        <textarea id={`${formId}-message`} className="field" value={draft.message} onChange={set("message")} required {...invalid("message")} />
       </div>
 
       {/* Honeypot: people never see or reach this field, so anything in it comes from a bot. */}
@@ -158,9 +124,9 @@ export function ContactForm() {
       </div>
 
       {problems.length > 0 && (
-        <div id={`${formId}-errors`} role="alert" className={alert}>
-          <p className="font-semibold">Please check the following:</p>
-          <ul className="mt-1 list-disc pl-5">
+        <div id={`${formId}-errors`} role="alert" className="alert">
+          <p>Please check the following:</p>
+          <ul>
             {problems.map((p) => (
               <li key={p}>{p}</li>
             ))}
@@ -168,25 +134,22 @@ export function ContactForm() {
         </div>
       )}
       {status === "failed" && (
-        <div role="alert" className={alert}>
-          <p className="font-semibold">Sorry, your message could not be sent.</p>
-          <p className="mt-1">What you wrote is still here. Please try again in a few minutes.</p>
+        <div role="alert" className="alert">
+          <p>Sorry, your message could not be sent.</p>
+          <p>What you wrote is still here. Please try again in a few minutes.</p>
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn btn-primary aria-disabled:opacity-60" aria-disabled={status === "sending"}>
+      <div>
+        <button type="submit" className="button" aria-disabled={status === "sending"}>
           Send message
         </button>
-        <p role="status" className="text-sm text-muted">
+        <p role="status" className="note">
           {status === "sending" && "Sending your message…"}
         </p>
       </div>
-      <p className="text-sm text-muted">
-        We use your details only to reply.{" "}
-        <a href="#privacy" className="link-quiet text-forest">
-          How we handle your message
-        </a>
+      <p className="note">
+        We use your details only to reply. <a href="#privacy">How we handle your message</a>
       </p>
     </form>
   );

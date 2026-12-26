@@ -12,5 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function EcosystemPage() {
-  return <IntroductionPage site={sharedSite} linkComponent={Link} as="div" />;
+  return (
+    <div className="ecosystem">
+      <IntroductionPage site={sharedSite} linkComponent={Link} as="div" />
+    </div>
+  );
 }

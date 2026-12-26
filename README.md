@@ -1,78 +1,74 @@
-# IT Vidya — Version 1
+# IT Vidya, version 2
 
-**Understand Yourself. Understand Life. Think Integrally.**
+**जवाब मशीन दे देगी। समझना आपको ही है।** Machines can answer. Only you can understand.
 
-IT Vidya (ITVidya.com) is a knowledge commons for inner transformation, integral thinking and lifelong learning about every part of life. This repository contains Version 1: a content-driven website of pre-rendered pages.
+[itvidya.com](https://itvidya.com) is one path of five questions for people doing serious inner work: Taste, Judgement, Vision, Agency and Wisdom, from the outside in. Each question is for one week. IT stands for Inner Transformation. This is not an information-technology site.
 
-> **IT = Inner Transformation · Integral Thinking.** *Vidyā* is Sanskrit for knowledge that illuminates. IT Vidya is not an information-technology education site.
+## What to change, and where
 
-## What's included
-
-| Area | Route(s) |
+| To change | Open |
 | --- | --- |
-| Homepage | `/` |
-| Explore Knowledge (integral map, search, domain & tag filters) | `/explore` |
-| Eight domain pages | `/domains/{self,relationships,nature,philosophy,learning,society,work,community}` |
-| Learning journeys | `/journeys`, `/journeys/[slug]` (3 journeys × 5 steps) |
-| Knowledge resources | `/knowledge` (index by domain), `/knowledge/[slug]` (24 resources) |
-| About, Contribute, Principles, Contact | `/about`, `/contribute`, `/principles`, `/contact` |
+| Logo, colours, font, corner radius, speed of the dot | `src/brand/brand.ts`, with the steps in [`src/brand/README.md`](src/brand/README.md) |
+| The five levels: questions, practices, long reads, source passages | `src/content/levels.ts` |
+| All other words: home, Source, Contact, menu, footer | `src/content/site.ts` |
+| Who has reviewed the words | `reviewer` in `src/content/site.ts` |
+| Topics in the contact form | `src/lib/contact.ts` |
+
+Hindi inside a text is marked as Hindi automatically. A link inside a text is written `[like this](https://example.org)`.
+
+**To add a long read or a source passage,** fill in `longRead` or `sourcePassage` on a level in `levels.ts`. The page shows it only when it is filled in:
+
+```ts
+sourcePassage: { text: "…", book: "…", page: "पृ. 45" },
+longRead: { title: "…", author: "…", paragraphs: ["…", "…"] },
+```
+
+## Pages
+
+| Page | Address |
+| --- | --- |
+| Home: one screen per level | `/` |
+| The levels | `/taste`, `/judgement`, `/vision`, `/agency`, `/wisdom` |
+| Where this comes from | `/source` |
+| Bring your question (contact form) | `/contact` |
 | SaSarjan ecosystem (shared package) | `/ecosystem` |
-| SEO | `/sitemap.xml`, `/robots.txt`, Open Graph images, JSON-LD |
-| Search index (lazy-loaded) | `/search-index.json` |
+| Brand check, for the team only. In no menu, and closed to search engines | `/brand` |
 
-## Stack
+Addresses from version 1 redirect to `/source` or `/` (see `next.config.ts`).
 
-- [Next.js 16](https://nextjs.org) App Router (Turbopack), React 19, TypeScript
-- Tailwind CSS 4 (design tokens in `src/app/globals.css`)
-- Self-hosted open-licence fonts via Fontsource: Fraunces, Source Serif 4, Source Sans 3 (SIL Open Font License)
-- All illustrations are original inline SVG — no external images or hotlinked assets
-- No database, CMS, accounts or analytics of its own; the only server code is the Contact Us API route, which saves to Notion
+## Run and check
 
-ShadCN UI was not added: native `<details>`, buttons and links covered every interaction with less JavaScript.
-
-## Local development
-
-Requires Node.js ≥ 20.9.
+Needs Node.js 20.9 or newer.
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
+npm run dev            # http://localhost:3000
+
+npm run lint
+npm run typecheck
+npm run check:brand    # one place for the brand, and all text readable
+npm run build
+npm run check:links    # with `npm run start` running in another terminal
 ```
 
-Quality checks:
+A push to `main` goes live on Vercel.
 
-```bash
-npm run lint         # ESLint (next/core-web-vitals + TypeScript rules)
-npm run typecheck    # Generates route types, then tsc --noEmit
-npm run build        # Production build; also validates all content cross-references
+## Settings
 
-# With a production server running (npm run start), crawl every internal link and #anchor:
-npm run check:links                         # defaults to http://localhost:3000
-BASE_URL=http://localhost:3100 npm run check:links
-```
-
-## Configuration
-
-Copy `.env.example` to `.env.local` and adjust:
+Copy `.env.example` to `.env.local`. The live values are in the Vercel project.
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonical URLs, Open Graph, sitemap and robots. Defaults to `https://itvidya.com`. |
-| `NOTION_TOKEN` | Secret of the Notion integration that saves Contact Us messages. Server only. |
+| `NEXT_PUBLIC_SITE_URL` | The site's own address, for search engines and share images. Defaults to `https://itvidya.com`. |
+| `NOTION_TOKEN` | Secret of the Notion integration that saves contact messages. Server only. |
 | `NOTION_LEADS_DATABASE_ID` | The Notion database that receives them. Server only. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | A real, monitored address. **Leave unset until one exists.** When unset, no address is shown. When set, it appears on the Contact and Contribute pages, and the proposal form also offers "Open in email app". |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | A real, monitored address, shown on the Contact page. Leave unset until one exists. |
 
-The `NEXT_PUBLIC_` values are read at build time, so rebuild after changing them.
+The `NEXT_PUBLIC_` values are read when the site builds, so rebuild after changing them.
 
-## Shared SaSarjan ecosystem
+## Contact form (Notion)
 
-The `/ecosystem` page and the ecosystem band in the footer come from [`@sasarjan/web-core`](https://www.npmjs.com/package/@sasarjan/web-core), pinned to an exact version (currently 0.3.1). Their wording lives in the package; this site only sets options in `src/site.config.ts` and `--swc-*` tokens in `src/app/globals.css`. Dependabot opens a weekly pull request for new releases.
-
-The footer is rendered by route layouts (through `src/components/page-frame.tsx`) so that `/ecosystem` can ask for the condensed band. A new top-level route belongs in `src/app/(site)/`; one placed elsewhere needs its own layout using `PageFrame`.
-
-## Contact Us form (Notion)
-
-The form on `/contact` posts to `/api/contact`, which adds a row to our common Notion database. In Notion, give the integration behind `NOTION_TOKEN` access to that database (**••• → Connections**). The database needs these columns, with these exact names:
+The form posts to `/api/contact`, which adds a row to our common Notion database. In Notion, give the integration behind `NOTION_TOKEN` access to that database (**••• → Connections**). The database needs these columns, with these exact names:
 
 | Column | Type | Value |
 | --- | --- | --- |
@@ -83,69 +79,31 @@ The form on `/contact` posts to `/api/contact`, which adds a row to our common N
 | `Website` | Select | Always `itvidya.com` |
 | `Message` | Text | Topic, message, then the page path and referrer |
 
-Links can prefill the form: `/contact?topic=correction&about=<resource-slug>`. The proposal form on `/contribute` hands its text over in the same way, for the visitor to check and send.
+`/contact?topic=study` opens the form with that topic chosen. If a setting is missing or Notion refuses the row, the visitor sees an error and the reason is written to the server log.
 
-If a setting is missing or Notion refuses the row, the visitor sees an error and the reason is written to the server log.
+If analytics are ever added, name them on the Source page. It tells visitors what is kept about them.
 
-## Deployment
+## How it is built
 
-The contact form needs a server, so use Vercel or any Node host:
+- [Next.js 16](https://nextjs.org), React 19, TypeScript and Tailwind CSS 4. No database, accounts or analytics.
+- `src/app/globals.css` holds the styles. It takes every colour, the font, the corner radius and the speeds from the brand file.
+- `src/components/figure.tsx` is the figure of four rings and a centre. `descent.tsx` moves its dot while the home page scrolls. Nothing else on the site moves, and the dot rests when a visitor asks their device for less motion.
+- `src/lib/images.tsx` draws the share images and favicon while the site builds. Keep their words in English: `next/og` does not join Hindi letters correctly.
+- The font is [Tiro Devanagari Hindi](https://fontsource.org/fonts/tiro-devanagari-hindi), under the SIL Open Font License.
+
+## Shared SaSarjan ecosystem
+
+`/ecosystem` and the band in the footer come from [`@sasarjan/web-core`](https://www.npmjs.com/package/@sasarjan/web-core), pinned to an exact version. Their wording lives in that package, including the line that describes IT Vidya. This site only sets options in `src/site.config.ts` and `--swc-*` tokens in `src/app/globals.css`. Dependabot opens a weekly pull request for new releases.
+
+## Version 1
+
+The earlier library of eight domains, 24 articles and three journeys is commit `33d1554`. To bring it back whole:
 
 ```bash
-npm run build && npm run start
+git restore --source=33d1554 --staged --worktree . && git commit -m "Bring back version 1" && git push
 ```
 
-On Vercel, import the repository; no extra configuration is needed. Set the environment variables above in the project settings.
+## Rights
 
-## Content model
-
-All content lives in typed local files under `src/content/`:
-
-```
-src/content/
-  schema.ts            # Types for domains, resources, journeys, epistemic labels, licences
-  site.ts              # Site name, URLs, navigation, contact config, default licence
-  domains.ts           # The eight learning domains
-  resources/*.ts       # Knowledge resources, one file per domain (3 each)
-  journeys.ts          # Three five-step learning journeys
-  principles.ts        # Knowledge Commons Principles
-```
-
-Key ideas in the schema:
-
-- **Epistemic labels.** Each resource section may declare a `kind` — `evidence`, `interpretation`, `perspective`, `plural`, `hypothesis` or `practice` — rendered as a visible label so readers can tell established evidence from interpretation, philosophical perspective, open question and reflective exercise.
-- **Editorial metadata.** Every resource has an author/attribution, `status`, `review.stage` (`editorial-draft` → `editor-reviewed` → `peer-reviewed`), dates, an optional AI-assistance disclosure, an optional care note (for health/psychology/finance topics) and an optional licence override.
-- **Reading time** is computed from the text, not hand-entered.
-- **Validation.** `src/lib/content.ts` checks slugs, related-resource links, domain relations and journey references when the build loads content. A broken reference fails the build.
-
-### Adding a resource
-
-1. Add an object to the relevant `src/content/resources/<domain>.ts` file (copy an existing one).
-2. Use a unique kebab-case `slug`; list 2–3 `related` slugs.
-3. Label sections with an appropriate `kind`. Never invent quotations, studies or citations; `references` are "further reading", not proof.
-4. Set `review.stage` honestly and keep or remove `aiAssistance` as appropriate.
-5. Run `npm run build` — it fails if any reference is broken. The new page, sitemap entry, search index entry and OG image are generated automatically.
-
-## Project structure
-
-```
-src/app/                # Routes (App Router), sitemap, robots, OG images, search index
-src/site.config.ts      # Settings for the shared SaSarjan footer band and /ecosystem
-src/components/         # Header, footer, cards, integral map, glyphs, explore browser,
-                        # journey stepper, proposal form, shared UI
-src/lib/content.ts      # Content accessors, validation, labels, search index
-src/lib/seo.ts          # Per-page metadata helper (canonical, Open Graph, Twitter)
-src/lib/og.tsx          # Open Graph image template
-scripts/check-links.mjs # Internal link and anchor crawler
-docs/                   # Implementation and verification report
-```
-
-## Licensing
-
-- **Code:** no licence has been chosen yet; add one before inviting outside code contributions.
-- **Content:** © IT Vidya, all rights reserved, with an open licence under consideration. No Creative Commons designation is claimed until contributor permissions support it. See `/principles#licensing`.
-- **Fonts:** SIL Open Font License 1.1 (Fraunces, Source Serif 4, Source Sans 3).
-
-## Editorial status
-
-The 24 initial resources and three journeys were drafted with AI assistance for the Version 1 launch. They are labelled on-site as an initial edition awaiting human editorial and subject-matter review. Further-reading entries list well-known works by title, author and year; editors should verify bibliographic details during review.
+- **Code:** no licence has been chosen yet.
+- **Words:** © IT Vidya. Short passages may be quoted with credit.

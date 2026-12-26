@@ -1,14 +1,6 @@
 /** Contact form rules, shared by the form (instant feedback) and the API route (the real check). */
 
-export const CONTACT_TOPICS = [
-  "Question or feedback",
-  "Correction",
-  "Contribution or review",
-  "Educator or facilitator",
-] as const;
-
-/** Where the proposal form leaves its text (this browser tab only) for the contact form to pick up. */
-export const PROPOSAL_KEY = "itvidya:proposal";
+export const CONTACT_TOPICS = ["A question I am living with", "Study circle", "Correction", "Something else"] as const;
 
 /** Forms sent sooner than this after loading are treated as spam. */
 export const MIN_FILL_MS = 3000;

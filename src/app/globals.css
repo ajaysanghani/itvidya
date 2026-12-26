@@ -1,434 +1,693 @@
 @import "tailwindcss";
 
 /*
- * Fontsource's latin-ext subset of Fraunces builds letters such as "ā" from a
- * combining macron that lives in a different subset, so the accent is lost.
- * Transliteration characters in display text are therefore drawn from
- * Source Serif 4, which renders them correctly.
+ * Every colour, font, corner radius and speed below comes from src/brand/brand.ts, which the root
+ * layout writes onto <html> as --brand-* variables. A new brand needs no change in this file.
  */
-@font-face {
-  font-family: "IT Translit";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 900;
-  src: url("../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-ext-wght-normal.woff2")
-    format("woff2-variations");
-  unicode-range: U+0100-024F, U+1E00-1EFF;
+@theme inline {
+  --color-*: initial;
+  --font-*: initial;
+  --color-surface: var(--brand-surface);
+  --color-ink: var(--brand-on-surface);
+  --color-deep: var(--brand-deep);
+  --color-line: var(--line);
+  --color-level1: var(--brand-level1);
+  --color-level2: var(--brand-level2);
+  --color-level3: var(--brand-level3);
+  --color-level4: var(--brand-level4);
+  --color-level5: var(--brand-level5);
+  --font-sans: var(--brand-font);
+  --radius-brand: var(--brand-radius);
 }
 
-/*
- * IT Vidya design tokens.
- * A warm paper base, deep forest-teal accents and restrained turmeric/clay
- * highlights. Text colours meet WCAG AA contrast on the paper background.
- */
-@theme {
-  --font-display: "IT Translit", "Fraunces Variable", "Iowan Old Style", Georgia, serif;
-  --font-serif: "Source Serif 4 Variable", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+/* ---------- Base ---------- */
 
-  --color-paper: #f7f3ec;
-  --color-paper-deep: #efe8dc;
-  --color-card: #fdfbf7;
-  --color-ink: #1b2422;
-  --color-ink-soft: #3d4845;
-  --color-muted: #5a6461;
-  --color-line: #ddd3c3;
-  --color-line-soft: #e8e0d2;
-
-  --color-forest: #1d4a42;
-  --color-forest-deep: #133530;
-  --color-forest-soft: #dbe7e1;
-  --color-teal: #2a6f66;
-  --color-turmeric: #c98a2e;
-  --color-turmeric-ink: #8a5a14;
-  --color-turmeric-soft: #f5e6cb;
-  --color-clay: #a9523a;
-
-  /* Domain accents — used sparingly for marks and illustrations. */
-  --color-d-self: #b9772a;
-  --color-d-relationships: #a9523a;
-  --color-d-nature: #4c7537;
-  --color-d-philosophy: #4b4f8c;
-  --color-d-learning: #22706a;
-  --color-d-society: #3d5d7d;
-  --color-d-work: #8f6d22;
-  --color-d-community: #2d6a4c;
-
-  --radius-card: 1.25rem;
-  --shadow-soft: 0 1px 2px rgb(27 36 34 / 0.04), 0 8px 24px -12px rgb(27 36 34 / 0.12);
+:root {
+  color-scheme: light;
+  --gutter: clamp(1.5rem, 6vw, 7rem);
+  --figure: min(38vw, 35rem, 76vh);
+  /* What is left for words beside the figure, with a gap between them. */
+  --words: min(44rem, calc(100vw - 2 * var(--gutter) - var(--figure) - 4.5rem));
 }
 
-@layer base {
-  :root {
-    color-scheme: light;
-  }
-
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    scroll-padding-top: 6rem;
-  }
-
-  body {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-display);
-    font-optical-sizing: auto;
-    color: var(--color-ink);
-    text-wrap: balance;
-    letter-spacing: -0.01em;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  ::selection {
-    background: var(--color-turmeric-soft);
-    color: var(--color-ink);
-  }
-
-  a {
-    text-underline-offset: 0.2em;
-    text-decoration-thickness: 1px;
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--color-turmeric);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  summary {
-    cursor: pointer;
-  }
+/* A level sets its own background, text, quieter text and hairline. 0 is the plain light page. */
+[data-level] {
+  background: var(--bg);
+  color: var(--fg);
+}
+[data-level="0"] {
+  --bg: var(--brand-surface);
+  --fg: var(--brand-on-surface);
+  --soft: var(--brand-soft-on-surface);
+  --line: var(--brand-line-on-surface);
+}
+[data-level="1"] {
+  --bg: var(--brand-level1);
+  --fg: var(--brand-on-level1);
+  --soft: var(--brand-soft-on-level1);
+  --line: var(--brand-line-on-level1);
+}
+[data-level="2"] {
+  --bg: var(--brand-level2);
+  --fg: var(--brand-on-level2);
+  --soft: var(--brand-soft-on-level2);
+  --line: var(--brand-line-on-level2);
+}
+[data-level="3"] {
+  --bg: var(--brand-level3);
+  --fg: var(--brand-on-level3);
+  --soft: var(--brand-soft-on-level3);
+  --line: var(--brand-line-on-level3);
+}
+[data-level="4"] {
+  --bg: var(--brand-level4);
+  --fg: var(--brand-on-level4);
+  --soft: var(--brand-soft-on-level4);
+  --line: var(--brand-line-on-level4);
+}
+[data-level="5"] {
+  --bg: var(--brand-level5);
+  --fg: var(--brand-on-level5);
+  --soft: var(--brand-soft-on-level5);
+  --line: var(--brand-line-on-level5);
 }
 
-@layer components {
-  .container-page {
-    width: 100%;
-    max-width: 76rem;
-    margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
-
-  @media (min-width: 640px) {
-    .container-page {
-      padding-inline: 2rem;
-    }
-  }
-
-  .container-prose {
-    width: 100%;
-    max-width: 44rem;
-    margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
-
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-teal);
-  }
-
-  .eyebrow::before {
-    content: "";
-    display: inline-block;
-    width: 1.5rem;
-    height: 2px;
-    margin-right: 0.625rem;
-    border-radius: 2px;
-    background: var(--color-turmeric);
-    vertical-align: middle;
-    transform: translateY(-1px);
-  }
-
-  .prose-body {
-    font-family: var(--font-serif);
-    font-size: 1.1875rem;
-    line-height: 1.7;
-    color: var(--color-ink-soft);
-  }
-
-  .prose-body p + p {
-    margin-top: 1.1em;
-  }
-
-  .link-quiet {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-    transition: text-decoration-color 150ms ease;
-  }
-
-  .link-quiet:hover {
-    text-decoration-color: currentColor;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.875rem;
-    padding: 0.625rem 1.375rem;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 1rem;
-    line-height: 1.2;
-    text-decoration: none;
-    transition:
-      background-color 150ms ease,
-      color 150ms ease,
-      border-color 150ms ease,
-      transform 150ms ease;
-  }
-
-  .btn-primary {
-    background: var(--color-forest);
-    color: #fff;
-  }
-
-  .btn-primary:hover {
-    background: var(--color-forest-deep);
-  }
-
-  .btn-secondary {
-    background: transparent;
-    color: var(--color-forest);
-    box-shadow: inset 0 0 0 1.5px var(--color-forest);
-  }
-
-  .btn-secondary:hover {
-    background: var(--color-forest-soft);
-  }
-
-  .card {
-    background: var(--color-card);
-    border: 1px solid var(--color-line-soft);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-soft);
-    transition:
-      box-shadow 200ms ease,
-      transform 200ms ease,
-      border-color 200ms ease;
-  }
-
-  a.card:hover,
-  .card:has(a:hover) {
-    box-shadow:
-      0 1px 2px rgb(27 36 34 / 0.05),
-      0 18px 40px -18px rgb(27 36 34 / 0.28);
-  }
-
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    min-height: 2.25rem;
-    padding: 0.25rem 0.875rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-line);
-    background: var(--color-card);
-    font-size: 0.9375rem;
-    color: var(--color-ink-soft);
-    transition:
-      background-color 150ms ease,
-      border-color 150ms ease;
-  }
-
-  .chip:hover {
-    border-color: var(--color-teal);
-  }
-
-  .chip[aria-pressed="true"],
-  .chip[aria-current="true"] {
-    background: var(--color-forest);
-    border-color: var(--color-forest);
-    color: #fff;
-  }
-
-  .tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.125rem 0.625rem;
-    border-radius: 999px;
-    background: var(--color-paper-deep);
-    font-size: 0.875rem;
-    color: var(--color-ink-soft);
-    text-decoration: none;
-  }
-
-  a.tag:hover {
-    background: var(--color-forest-soft);
-    color: var(--color-forest-deep);
-  }
-
-  .rule-ornament {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    color: var(--color-line);
-  }
-
-  .rule-ornament::before,
-  .rule-ornament::after {
-    content: "";
-    height: 1px;
-    flex: 1;
-    background: currentColor;
-  }
-
-  .skip-link {
-    position: absolute;
-    left: 1rem;
-    top: -4rem;
-    z-index: 100;
-    padding: 0.75rem 1.25rem;
-    border-radius: 0.5rem;
-    background: var(--color-forest);
-    color: #fff;
-    font-weight: 600;
-    text-decoration: none;
-    transition: top 150ms ease;
-  }
-
-  .skip-link:focus {
-    top: 1rem;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Gentle motion for the hero illustration; disabled for reduced-motion users. */
-@keyframes drift {
+body {
+  min-height: 100dvh;
+  background: var(--brand-surface);
+  color: var(--brand-on-surface);
+  font-family: var(--brand-font);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  /* The font has one weight. Without this, browsers draw a false bold. */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: -6rem;
+  left: var(--gutter);
+  z-index: 10;
+  padding: 0.75rem 1.25rem;
+  background: var(--brand-deep);
+  color: var(--brand-surface);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Header and logo ---------- */
+
+.page {
+  position: relative;
+}
+
+.site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.75rem var(--gutter);
+}
+.site-header ul {
+  display: flex;
+  gap: 2rem;
+}
+[aria-current="page"] {
+  text-decoration: none;
+}
+
+.logo-link {
+  text-decoration: none;
+}
+.logo-text {
+  font-size: 1.375rem;
+}
+.logo-tagline {
+  margin-left: 0.4em;
+  font-size: 0.8em;
+}
+.logo-file {
+  display: block;
+  width: auto;
+  height: 2.5rem;
+}
+.site-header:has(.logo-file),
+.site-footer-own:has(.logo-file) {
+  align-items: center;
+}
+
+/* ---------- Words ---------- */
+
+/* Sized so that each Hindi line stays whole beside the figure, and on the narrowest phones. */
+.headline {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1.34;
+}
+.headline-line {
+  display: block;
+  white-space: nowrap;
+}
+.headline-english {
+  display: block;
+  margin-top: 0.7em;
+  font-size: clamp(1.4rem, 1.95vw, 1.9rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.invitation {
+  margin-top: 1rem;
+  max-width: 34rem;
+  text-wrap: balance;
+}
+.word {
+  font-size: clamp(1.3rem, 1.7vw, 1.6rem);
+  line-height: 1.4;
+}
+.word span {
+  margin-left: 0.6em;
+}
+.question {
+  margin-top: 0.6em;
+  font-size: clamp(2rem, 3.7vw, 3.5rem);
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.question-hindi {
+  margin-top: 0.9em;
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.go {
+  margin-top: 2.25rem;
+  font-size: 1.25rem;
+}
+
+/* ---------- The figure: the only thing that moves ---------- */
+
+.figure {
+  position: relative;
+  width: var(--figure);
+  aspect-ratio: 1;
+  /* The turning layer is square, so its corners would otherwise widen the page. */
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+}
+.figure svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.34;
+  transition:
+    opacity var(--brand-step) ease,
+    stroke-width var(--brand-step) ease;
+}
+.centre {
+  fill: currentColor;
+  opacity: 0.34;
+  transition: opacity var(--brand-step) ease;
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  animation: turn var(--turn, var(--brand-turn1)) linear infinite;
+}
+.dot {
+  position: absolute;
+  top: 2.5%;
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: currentColor;
+  transition: top var(--brand-step) ease-in-out;
+}
+
+/* Where the dot sits on each ring (50% less the ring's radius, see RING_RADII), and which ring is bright. */
+[data-ring="2"] .dot {
+  top: 13.5%;
+}
+[data-ring="3"] .dot {
+  top: 24.5%;
+}
+[data-ring="4"] .dot {
+  top: 35.5%;
+}
+[data-ring="5"] .dot {
+  top: 50%;
+}
+[data-ring="1"] [data-level-ring="1"],
+[data-ring="2"] [data-level-ring="2"],
+[data-ring="3"] [data-level-ring="3"],
+[data-ring="4"] [data-level-ring="4"] {
+  opacity: 1;
+  stroke-width: 2px;
+}
+[data-ring="5"] .centre {
+  opacity: 1;
+}
+
+/* Level pages stay on one ring, so their speed is set here. The home page sets it while scrolling. */
+.figure[data-ring="2"] {
+  --turn: var(--brand-turn2);
+}
+.figure[data-ring="3"] {
+  --turn: var(--brand-turn3);
+}
+.figure[data-ring="4"] {
+  --turn: var(--brand-turn4);
+}
+.figure[data-ring="5"] .orbit {
+  animation: none;
+}
+
+@keyframes turn {
   from {
-    transform: rotate(0deg);
+    transform: rotate(35deg);
   }
   to {
-    transform: rotate(360deg);
+    transform: rotate(395deg);
   }
-}
-
-@keyframes breathe {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.motion-drift {
-  transform-origin: center;
-  transform-box: fill-box;
-  animation: drift 240s linear infinite;
-}
-
-.motion-breathe {
-  animation: breathe 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .orbit {
+    animation: none;
+    transform: rotate(35deg);
+  }
+  .dot,
+  .ring,
+  .centre {
+    transition: none;
+  }
+}
+
+/* ---------- Home: one screen per level ---------- */
+
+.screen {
+  position: relative;
+  padding-inline: var(--gutter);
+}
+.screen-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: var(--words);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 6rem;
+}
+.together {
+  max-width: var(--words);
+  padding-bottom: 28vh;
+}
+.together .go {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/*
+ * Wide screens: the figure is fixed to the window, and each screen shows it only within its own edges.
+ * So it seems to be one still figure that changes colour as the levels pass behind it.
+ */
+@media (min-width: 56.25rem) {
+  .screen {
+    clip-path: inset(0);
+  }
+  .screen .figure {
+    position: fixed;
+    top: 50vh;
+    right: var(--gutter);
+    translate: 0 -50%;
+  }
+}
+
+/* ---------- Level pages ---------- */
+
+.inquiry {
+  --top: clamp(8rem, 21vh, 14rem);
+  display: grid;
+  grid-template-columns: var(--words) 1fr;
+  align-items: start;
+  padding: var(--top) var(--gutter) 16vh;
+}
+.inquiry .figure {
+  position: sticky;
+  top: calc(50vh - var(--figure) / 2);
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
+  margin-top: calc(50vh - var(--figure) / 2 - var(--top));
+}
+.inquiry-text {
+  grid-row: 1;
+  grid-column: 1;
+}
+.part {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  gap: 0.35rem 1.75rem;
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.3125rem;
+  line-height: 1.6;
+}
+.question-hindi + .part {
+  margin-top: 5rem;
+}
+.passage,
+.long-read {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.passage blockquote {
+  font-size: 1.625rem;
+  line-height: 1.75;
+}
+.passage figcaption,
+.long-read-author {
+  margin-top: 1rem;
+  color: var(--soft);
+}
+.long-read h2 {
+  font-size: 2rem;
+  line-height: 1.3;
+}
+.long-read p:not(.long-read-author) {
+  margin-top: 1.3em;
+  font-size: 1.3125rem;
+  line-height: 1.7;
+}
+.inward {
+  margin-top: 5.5rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.6rem);
+  line-height: 1.3;
+}
+.care {
+  margin-top: 2.5rem;
+  font-size: 1.0625rem;
+}
+
+/* ---------- Source, Contact and not found ---------- */
+
+.plain {
+  min-height: 78vh;
+  padding: clamp(8rem, 21vh, 14rem) var(--gutter) 16vh;
+}
+.plain .question {
+  margin-top: 0;
+}
+.plain > .go {
+  display: inline-block;
+}
+.reading {
+  max-width: 41rem;
+  margin-top: 3rem;
+  font-size: 1.3125rem;
+  line-height: 1.7;
+}
+.reading p + p {
+  margin-top: 1.35em;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 38rem) minmax(0, 21rem);
+  gap: 3rem clamp(3rem, 8vw, 8rem);
+  margin-top: 3.5rem;
+}
+.contact aside h2 {
+  font-size: 1.3125rem;
+}
+.contact aside p {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+}
+.form-space {
+  min-height: 40rem;
+}
+.form {
+  display: grid;
+  gap: 1.75rem;
+}
+.form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+.field {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--soft);
+  border-radius: var(--brand-radius);
+  background: transparent;
+  font-size: 1.1875rem;
+}
+.field:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+textarea.field {
+  min-height: 11rem;
+  resize: vertical;
+}
+.note {
+  color: var(--soft);
+  font-size: 1.0625rem;
+}
+.alert {
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid currentColor;
+}
+.alert ul {
+  margin-top: 0.25rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.button {
+  min-height: 3.25rem;
+  padding: 0.6rem 1.75rem;
+  border-radius: var(--brand-radius);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 1.1875rem;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--brand-deep);
+}
+.button[aria-disabled="true"] {
+  opacity: 0.6;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+.site-footer-own {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  padding: 3.5rem var(--gutter) 3rem;
+}
+.site-footer-own ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+}
+
+/*
+ * The shared SaSarjan band and the /ecosystem page (@sasarjan/web-core). They are styled only through
+ * their --swc-* tokens. The package's stylesheet is imported before this file.
+ */
+:root {
+  --swc-text: var(--brand-on-surface);
+  --swc-muted: var(--brand-soft-on-surface);
+  --swc-accent: var(--brand-deep);
+  --swc-accent-text: var(--brand-surface);
+  --swc-focus: var(--brand-deep);
+  --swc-border: var(--brand-line-on-surface);
+  --swc-surface: var(--brand-surface);
+  --swc-card: var(--brand-surface);
+  --swc-radius: var(--brand-radius);
+  --swc-gutter: var(--gutter);
+  --swc-max-width: 90rem;
+}
+.site-footer .swc-footer {
+  --swc-footer-bg: transparent;
+  --swc-footer-text: var(--brand-on-level4);
+  --swc-footer-muted: var(--brand-soft-on-level4);
+  --swc-border: var(--brand-line-on-level4);
+  --swc-footer-focus: var(--brand-on-level4);
+}
+
+/* The header lies over the top of a page, and the package's page starts at its very top. */
+.ecosystem {
+  padding-top: 5.5rem;
+}
+
+/* ---------- The hidden /brand page ---------- */
+
+.brand-check h2 {
+  margin: 5rem 0 1.25rem;
+  font-size: 1.75rem;
+}
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+.brand-row > .brand-box {
+  flex: 1 1 19rem;
+}
+.brand-box {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.brand-box .figure {
+  width: 13rem;
+}
+.brand-icons {
+  align-items: end;
+}
+.brand-form {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+}
+
+/* ---------- Narrower screens: headings above their text ---------- */
+
+@media (max-width: 82rem) {
+  .part {
+    display: block;
+    font-size: 1.25rem;
+  }
+  .part h2 {
+    margin-bottom: 0.35rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Phones and small tablets ---------- */
+
+@media (max-width: 56.24rem) {
+  :root {
+    --figure: min(44vw, 13rem);
+  }
+  .site-header,
+  .site-header:has(.logo-file) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding-block: 1.1rem;
+  }
+  .site-header ul {
+    gap: 1.5rem;
+  }
+  .headline {
+    font-size: min(10.2vw, 4.5rem);
+  }
+  .screen .figure {
+    margin-left: auto;
+    transform: translateY(6.5rem);
+  }
+  .screen-text {
+    justify-content: flex-end;
+    max-width: 38rem;
+    min-height: calc(100vh - var(--figure));
+    min-height: calc(100svh - var(--figure));
+    padding-block: 9rem 12vh;
+  }
+  .together {
+    max-width: 38rem;
+    padding-bottom: 6rem;
+  }
+  .inquiry {
+    display: block;
+    padding-top: 6.5rem;
+    padding-bottom: 6rem;
+  }
+  .inquiry .figure {
+    position: relative;
+    top: 0;
+    margin: 0 0 2.5rem auto;
+  }
+  .question-hindi + .part {
+    margin-top: 3.5rem;
+  }
+  .plain {
+    padding-top: 9rem;
+    padding-bottom: 6rem;
+  }
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 34rem) {
+  .form-pair {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media print {
-  header[data-site-header],
-  footer[data-site-footer],
-  .no-print {
-    display: none !important;
+  .site-header nav,
+  .site-footer,
+  .figure {
+    display: none;
   }
-
-  body {
-    background: #fff;
-  }
-}
-
-/* Integral map interactions */
-.map-link .node-ring {
-  transition:
-    fill 150ms ease,
-    stroke-width 150ms ease;
-}
-
-.map-link:hover .node-ring {
-  fill: var(--color-forest-soft);
-}
-
-.map-link:hover text {
-  text-decoration: underline;
-}
-
-.map-link:focus {
-  outline: none;
-}
-
-.map-link:focus-visible .node-ring {
-  stroke: var(--color-turmeric);
-  stroke-width: 5;
-}
-
-.map-link:focus-visible text {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-
-/* Faint dotted field used behind the hero */
-.bg-dots {
-  background-image: radial-gradient(rgb(29 74 66 / 0.13) 1px, transparent 1.2px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 70%);
-}
-
-/*
- * @sasarjan/web-core: brand the shared ecosystem components with --swc-* tokens only
- * (never restyle .swc- internals). The package stylesheet is imported before this file.
- */
-:root {
-  --swc-text: var(--color-ink);
-  --swc-muted: var(--color-muted);
-  --swc-accent: var(--color-forest);
-  --swc-focus: var(--color-turmeric);
-  --swc-border: var(--color-line);
-  --swc-surface: var(--color-paper-deep);
-  --swc-card: var(--color-card);
-  --swc-radius: var(--radius-card);
-  --swc-max-width: 76rem; /* matches .container-page */
-  --swc-scroll-margin: 0px; /* html scroll-padding-top already clears the sticky header */
-}
-
-@media (min-width: 640px) {
-  :root {
-    --swc-gutter: 2rem; /* matches .container-page */
-  }
-}
-
-/* The band sits inside the dark forest-deep footer (SEVEN-SITE-ROLLOUT.md, IT Vidya). */
-.itv-footer-band .swc-footer {
-  --swc-footer-bg: transparent;
-  --swc-footer-text: #fff;
-  --swc-footer-muted: rgb(255 255 255 / 0.75);
-  --swc-border: rgb(255 255 255 / 0.15);
-  --swc-footer-focus: #fff;
 }

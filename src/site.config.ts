@@ -9,13 +9,13 @@ import { defineSiteConfig } from "@sasarjan/web-core/config";
 export const sharedSite = defineSiteConfig({
   siteId: "itvidya",
   footer: {
-    policyLinks: [{ label: "Knowledge Commons Principles", href: "/principles" }],
+    policyLinks: [{ label: "Source", href: "/source" }],
     launchYear: 2026,
   },
   introduction: {
     ctas: [
-      { label: "Explore IT Vidya", href: "/explore", variant: "primary" },
-      { label: "Learning journeys", href: "/journeys", variant: "secondary" },
+      { label: "Begin", href: "/taste", variant: "primary" },
+      { label: "Source", href: "/source", variant: "secondary" },
     ],
   },
 });
