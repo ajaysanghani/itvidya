@@ -55,6 +55,14 @@ export function createStandIn({ file }: { file?: string } = {}): StandIn {
   const requests: StandIn["requests"] = [];
   let sealed = false;
 
+  let made = 1;
+  /**
+   * Without a file, every server that starts makes this copy again, in the same order. Its ids are then
+   * counted and not random: the servers share one cache, so a list of articles that one of them has
+   * kept must lead to the same articles on all the others.
+   */
+  const newId = () => (file ? randomUUID() : `00000000-0000-4000-8000-${String(++made).padStart(12, "0")}`);
+
   const save = () => {
     if (!file) return;
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -220,7 +228,7 @@ export function createStandIn({ file }: { file?: string } = {}): StandIn {
       case "PATCH blocks/:id/children": {
         const added = body.children.map((child: any) => ({
           ...child,
-          id: randomUUID(),
+          id: newId(),
           page: id,
           code: child.code && { ...child.code, rich_text: textOf(child.code.rich_text, "code") },
         }));
@@ -243,7 +251,7 @@ export function createStandIn({ file }: { file?: string } = {}): StandIn {
           if (schema.relation && !state.sources[target]) throw missing(`data source with ID: ${target}`);
         }
         if (Object.values<any>(properties).filter((schema) => "title" in schema).length !== 1) throw invalid("A table needs one title.");
-        const [database, source] = [randomUUID(), randomUUID()];
+        const [database, source] = [newId(), newId()];
         const title = body.title[0].text.content;
         state.databases[database] = { id: database, page: body.parent.page_id, title, source };
         state.sources[source] = { id: source, properties };
@@ -311,7 +319,7 @@ export function createStandIn({ file }: { file?: string } = {}): StandIn {
         const created = now();
         const page = {
           object: "page",
-          id: randomUUID(),
+          id: newId(),
           created_time: created,
           last_edited_time: created,
           in_trash: false,
@@ -352,7 +360,7 @@ export function createStandIn({ file }: { file?: string } = {}): StandIn {
       }
 
       case "POST file_uploads": {
-        const upload = randomUUID();
+        const upload = newId();
         state.uploads[upload] = { name: body?.filename ?? "file", type: body?.content_type ?? "application/octet-stream" };
         return { object: "file_upload", id: upload, status: "pending" };
       }
