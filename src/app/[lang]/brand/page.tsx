@@ -31,11 +31,11 @@ export default function BrandPage() {
         <Part title="Logo">
           <div className="grid gap-6 md:grid-cols-2">
             <div className="space-y-8 border bg-cotton p-8">
-              <Logo className="h-9 w-auto" />
+              <Logo className="h-15 w-auto" />
               <Logo tagline className="h-20 w-auto" />
             </div>
             <div className="cloth space-y-8 p-8" data-cloth="night">
-              <Logo on="dark" className="h-9 w-auto" />
+              <Logo on="dark" className="h-15 w-auto" />
               <Logo on="dark" tagline className="h-20 w-auto" />
             </div>
           </div>

@@ -5,7 +5,7 @@ import { mix } from "./derive";
  * favicon, browser bar and share images all read this file. The steps are in README.md, next to it.
  */
 
-/** The lead colour, taken from the logo. */
+/** The lead colour. The logo has its own: a cyan flower. */
 const indigo = "#42309a";
 const ink = "#2a2436";
 
@@ -20,7 +20,7 @@ const terracotta = "#a94e35";
 export const brand = {
   name: "ITVidya",
   /** The line under the logo. */
-  tagline: "Inner Technology. Integral Thinking.",
+  tagline: "inner technology",
   positioning: "Inner Technology for Human Transformation",
 
   colors: {
@@ -79,12 +79,14 @@ export const brand = {
 
   /** Logo files, kept in public/brand/. Width and height are the shape of the drawing. */
   logo: {
-    onLight: { src: "/brand/logo-light.svg", width: 793, height: 176 },
-    onDark: { src: "/brand/logo-dark.svg", width: 793, height: 176 },
-    withTaglineOnLight: { src: "/brand/logo-tagline-light.svg", width: 818, height: 222 },
-    withTaglineOnDark: { src: "/brand/logo-tagline-dark.svg", width: 818, height: 222 },
-    /** The ring and the dot alone, for the favicon. */
-    symbol: { src: "/brand/symbol.svg", width: 48, height: 48 },
+    onLight: { src: "/brand/itvidya-light.svg", width: 293, height: 100 },
+    onDark: { src: "/brand/itvidya-dark.svg", width: 293, height: 100 },
+    withTaglineOnLight: { src: "/brand/itvidya-tagline-light.svg", width: 293, height: 100 },
+    withTaglineOnDark: { src: "/brand/itvidya-tagline-dark.svg", width: 293, height: 100 },
+    /** The flower on a solid tile, for the favicon. Only the outer petals: the inner ones blur when small. */
+    symbol: { src: "/brand/symbol.svg", width: 64, height: 64 },
+    /** The whole flower on a tile, for a phone's home screen. */
+    symbolPhone: { src: "/brand/symbol-phone.svg", width: 64, height: 64 },
   },
 };
 

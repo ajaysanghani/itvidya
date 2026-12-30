@@ -26,7 +26,7 @@ async function Frame({ children }: { children: ReactNode }) {
   if (!(await currentAdmin())) return children;
   return (
     <div className="grow lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
-      <AdminMenu logo={<Logo className="h-8 w-auto" />} />
+      <AdminMenu logo={<Logo className="h-11 w-auto" />} />
       <div className="min-w-0">{children}</div>
     </div>
   );

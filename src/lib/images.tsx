@@ -12,6 +12,7 @@ import { arrange, bounds, knotShape, shapeAt } from "@/brand/knots";
 export const shareImageSize = { width: 1200, height: 630 };
 
 const read = (file: string) => fs.readFileSync(path.join(/*turbopackIgnore: true*/ process.cwd(), file));
+const dataUrl = (src: string) => `data:image/svg+xml;base64,${read(path.join("public", src)).toString("base64")}`;
 
 function Knots({ days, cloth, width, height }: { days: number; cloth: Cloth; width: number; height: number }) {
   const points = arrange(days);
@@ -39,7 +40,7 @@ export function renderShareImage({ title, note, days = 7, cloth = "indigo" }: { 
   const { ground, text, soft } = brand.cloths[cloth];
   // The light logo is drawn for indigo. On the other cloths the name is set as text.
   const drawn = cloth === "indigo" || cloth === "night";
-  const logo = brand.logo.onDark;
+  const logo = brand.logo.withTaglineOnDark;
   return new ImageResponse(
     (
       <div
@@ -59,10 +60,10 @@ export function renderShareImage({ title, note, days = 7, cloth = "indigo" }: { 
           {drawn ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={`data:image/svg+xml;base64,${read(path.join("public", logo.src)).toString("base64")}`}
+              src={dataUrl(logo.src)}
               alt=""
-              width={(logo.width / logo.height) * 62}
-              height={62}
+              width={(logo.width / logo.height) * 104}
+              height={104}
             />
           ) : (
             <span style={{ fontSize: 44 }}>{brand.name}</span>
@@ -87,17 +88,13 @@ export function renderShareImage({ title, note, days = 7, cloth = "indigo" }: { 
   );
 }
 
-/** The favicon: the ring and the dot of the logo, light on indigo, so that it can be seen in light and dark tabs. */
+/** The favicon and the phone icon: the flower on a solid tile, so that it can be seen in light and dark tabs. */
 export function renderIcon(size: number) {
-  const { ground, text } = brand.cloths.indigo;
+  const { symbol, symbolPhone } = brand.logo;
   return new ImageResponse(
     (
-      <div style={{ display: "flex", width: "100%", height: "100%", background: ground }}>
-        <svg width={size} height={size} viewBox="0 0 48 48">
-          <circle cx="24" cy="24" r="14" fill="none" stroke={text} strokeWidth="3.4" />
-          <circle cx="24" cy="24" r="4.8" fill={text} />
-        </svg>
-      </div>
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={dataUrl(size > 96 ? symbolPhone.src : symbol.src)} alt="" width={size} height={size} />
     ),
     { width: size, height: size },
   );

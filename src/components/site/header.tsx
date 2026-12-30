@@ -21,7 +21,7 @@ export async function SiteHeader() {
     <header className="site-header relative z-40 bg-cotton">
       <div className="wrap flex h-19 items-center gap-6 lg:h-23">
         <Link href="/" className="mr-auto -ml-1 rounded-brand p-1">
-          <Logo className="h-8 w-auto lg:h-9.5" />
+          <Logo tagline className="h-13 w-auto lg:h-15" />
         </Link>
         <nav aria-label={text.site.mainNavigation} className="hidden lg:block">
           <ul className="flex gap-7 xl:gap-9">
