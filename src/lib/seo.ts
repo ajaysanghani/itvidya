@@ -23,7 +23,8 @@ export function pageMetadata({
   path,
   lang = defaultLang,
   absoluteTitle,
-  image = "/share/site/home",
+  // LinkedIn and others keep what they once found at an address, even an error. Raise the number to make them look again.
+  image = "/share/site/home?v=2",
   type = "website",
 }: PageMetaInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
