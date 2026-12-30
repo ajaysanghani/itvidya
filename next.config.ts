@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { brand } from "./src/brand/brand";
 import { defaultLang, openLanguages } from "./src/i18n/config";
 
 /** Addresses of earlier versions of the site, and the page that comes closest today. */
@@ -61,8 +62,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // The launch content is read from files while the site runs, so the server needs to have them.
-  outputFileTracingIncludes: { "/**": ["./content/**/*"] },
+  // These are read from files while the site runs, so the server needs to have them.
+  outputFileTracingIncludes: {
+    // The launch content.
+    "/**": ["./content/**/*"],
+    // The font and the logo of the share images. Without them, every share image is an error.
+    "/share/**": [brand.fonts.shareHeading, brand.fonts.shareText, `public${brand.logo.withTaglineOnDark.src}`].map((file) => `./${file}`),
+  },
   experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
 
   async headers() {
