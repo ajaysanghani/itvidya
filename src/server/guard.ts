@@ -1,9 +1,9 @@
 import "server-only";
+import { randomBytes } from "node:crypto";
 import { headers } from "next/headers";
 import type { Sent } from "@/components/forms/action-form";
 import { dataMode } from "@/data";
 import { sign } from "./crypto";
-import { keyFor } from "./secrets";
 
 /** Simple protection against programs that fill in forms, and against guessing. */
 
@@ -15,6 +15,8 @@ export const looksAutomatic = (sent: Partial<Sent> | undefined): boolean =>
   Boolean(sent?.homepage) || typeof sent?.elapsed !== "number" || sent.elapsed < MIN_FILL_MS;
 
 const tries = new Map<string, number[]>();
+/** Made up anew with every start, like the list itself, so the public forms work without APP_SECRET. */
+const addressKey = randomBytes(32);
 
 /**
  * Counts how often one connection does something, on this server. The address itself is not kept,
@@ -23,7 +25,7 @@ const tries = new Map<string, number[]>();
 export async function tooMany(what: string, limit: number, minutes: number): Promise<boolean> {
   const list = await headers();
   const address = list.get("x-forwarded-for")?.split(",")[0]?.trim() || list.get("x-real-ip") || "unknown";
-  const id = `${what}|${sign(keyFor("APP_SECRET", "rate limit"), address)}`;
+  const id = `${what}|${sign(addressKey, address)}`;
   const now = Date.now();
   const recent = (tries.get(id) ?? []).filter((at) => at > now - minutes * 60_000);
   recent.push(now);
