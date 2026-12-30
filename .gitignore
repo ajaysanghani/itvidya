@@ -42,3 +42,10 @@ next-env.d.ts
 
 # allow the documented example env file
 !.env.example
+
+# the local stand-in for Notion, its secrets and its outbox
+/.local/
+
+# test results
+/test-results/
+/playwright-report/

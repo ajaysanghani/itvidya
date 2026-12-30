@@ -1,67 +1,91 @@
 import { mix } from "./derive";
 
 /**
- * The IT Vidya brand kit. Change the brand here and nowhere else: the pages, menu, footer, favicon,
- * browser bar and share images all read this file. Steps are in README.md, next to it.
+ * The ITVidya brand kit. Change the brand here and nowhere else: pages, buttons, programme covers,
+ * favicon, browser bar and share images all read this file. The steps are in README.md, next to it.
  */
 
-/** The one brand colour. Every other colour on the site is worked out from it. */
-const deep = "#0f4250";
+/** The lead colour, taken from the logo. */
+const indigo = "#42309a";
+const ink = "#2a2436";
 
-/** Light pages and dark text. To set either by hand, replace the mix with a colour such as "#f2f6f5". */
-const surface = mix(deep, "#ffffff", 0.054);
-const ink = mix(deep, "#000000", 0.515);
+/** Undyed cotton: the page itself, and quiet panels on it. */
+const cotton = "#fbf8f3";
+const cottonDeep = "#f1ebdf";
 
-/** Text on the dark levels, and the clear page at Wisdom. */
-const clear = "#ffffff";
+/** Two natural dyes that support the indigo: turmeric and madder. */
+const saffron = "#dfa23f";
+const terracotta = "#a94e35";
 
 export const brand = {
-  name: "IT Vidya",
-  tagline: "Inner Transformation",
+  name: "ITVidya",
+  /** The line under the logo. */
+  tagline: "Inner Technology. Integral Thinking.",
+  positioning: "Inner Technology for Human Transformation",
 
-  colors: { deep, surface, ink, clear },
-
-  /** The page gets deeper from Taste (1) to Agency (4), then opens into clear white at Wisdom (5). */
-  levels: [
-    { background: mix(deep, surface, 0.16), text: ink },
-    { background: mix(deep, surface, 0.36), text: ink },
-    { background: mix(deep, surface, 0.92), text: clear },
-    { background: mix(deep, "#000000", 0.62), text: clear },
-    { background: clear, text: deep },
-  ],
-
-  fonts: {
-    /** One family for Hindi and English. It is loaded in fonts.css. */
-    text: '"Tiro Devanagari Hindi", Georgia, "Kohinoor Devanagari", "Nirmala UI", serif',
-    /** Share images are drawn separately and need a .woff or .ttf file. They cannot read .woff2. */
-    shareImage: "node_modules/@fontsource/tiro-devanagari-hindi/files/tiro-devanagari-hindi-latin-400-normal.woff",
-  },
-
-  /** Corner radius of buttons and form fields. */
-  radius: "3px",
-
-  motion: {
-    /** Seconds the dot takes to go round each ring, from the outer ring inward. */
-    turnSeconds: [24, 36, 54, 80],
-    /** Milliseconds the dot takes to move in by one ring. */
-    stepMs: 600,
+  colors: {
+    indigo,
+    indigoDeep: "#261a63",
+    /** Hover and pressed states of indigo buttons. */
+    indigoStrong: mix("#000000", indigo, 0.22),
+    /** A light wash of indigo: selected items, quiet notices. */
+    indigoWash: mix(indigo, cotton, 0.1),
+    ink,
+    inkSoft: mix(ink, cotton, 0.76),
+    /** Hairlines, and the stronger outline that form fields need. */
+    line: mix(ink, cotton, 0.16),
+    lineStrong: mix(ink, cotton, 0.58),
+    cotton,
+    cottonDeep,
+    paper: "#ffffff",
+    saffron,
+    terracotta,
+    /** Messages: something went well, something needs fixing. */
+    leaf: "#2c6549",
+    leafWash: mix("#2c6549", cotton, 0.12),
+    madder: "#9b2c2c",
+    madderWash: mix("#9b2c2c", cotton, 0.1),
+    /**
+     * Lines in the charts of the administration. The first is a lighter indigo, because the brand's
+     * own is too dark next to the second for people who see colours differently.
+     */
+    chartOne: "#5a45c4",
+    chartTwo: terracotta,
   },
 
   /**
-   * Logo files, kept in public/brand/. Example: "/brand/logo.svg".
-   * While these are null, the site shows the name as text and a dot inside a circle as the favicon.
+   * The cloths. Each pillar of learning has its own dye. A programme's cover is a cloth with one
+   * knot for each day, and the knots fill in as the learner completes days.
    */
+  cloths: {
+    indigo: { ground: indigo, text: cotton, soft: mix(cotton, indigo, 0.82), knot: "#efe8ff", spot: saffron },
+    saffron: { ground: saffron, text: "#2a1c40", soft: mix("#2a1c40", saffron, 0.9), knot: "#33226f", spot: "#8e3420" },
+    terracotta: { ground: terracotta, text: "#fff9ef", soft: mix("#fff9ef", terracotta, 0.92), knot: "#ffeedd", spot: "#f2c062" },
+    night: { ground: "#261a63", text: cotton, soft: mix(cotton, "#261a63", 0.78), knot: "#c9c0ff", spot: saffron },
+  },
+
+  fonts: {
+    /** Headings. One family for English and Hindi, drawn in India. */
+    heading: '"Eczar Variable", "Rasa Variable", "Noto Serif Gujarati", Georgia, serif',
+    /** Everything else, in English and Hindi. "Mukta Vaani" is its Gujarati companion, for later. */
+    text: 'Mukta, "Mukta Vaani", "Nirmala UI", "Noto Sans Gujarati", system-ui, sans-serif',
+    /** Share images are drawn separately and need .woff or .ttf files. They cannot read .woff2. */
+    shareHeading: "node_modules/@fontsource/eczar/files/eczar-latin-500-normal.woff",
+    shareText: "node_modules/@fontsource/eczar/files/eczar-latin-400-normal.woff",
+  },
+
+  /** Corner radius of buttons, fields and panels. */
+  radius: "0.375rem",
+
+  /** Logo files, kept in public/brand/. Width and height are the shape of the drawing. */
   logo: {
-    onLight: null as string | null,
-    onDark: null as string | null,
-    favicon: null as string | null,
+    onLight: { src: "/brand/logo-light.svg", width: 793, height: 176 },
+    onDark: { src: "/brand/logo-dark.svg", width: 793, height: 176 },
+    withTaglineOnLight: { src: "/brand/logo-tagline-light.svg", width: 818, height: 222 },
+    withTaglineOnDark: { src: "/brand/logo-tagline-dark.svg", width: 818, height: 222 },
+    /** The ring and the dot alone, for the favicon. */
+    symbol: { src: "/brand/symbol.svg", width: 48, height: 48 },
   },
 };
 
-export type Level = 0 | 1 | 2 | 3 | 4 | 5;
-
-/** Background, text and quieter text of a level. Level 0 is the light page of the first screen, Source and Contact. */
-export function levelColors(level: Level) {
-  const { background, text } = level === 0 ? { background: surface, text: ink } : brand.levels[level - 1];
-  return { background, text, softText: mix(text, background, 0.78), line: mix(text, background, 0.28) };
-}
+export type Cloth = keyof typeof brand.cloths;

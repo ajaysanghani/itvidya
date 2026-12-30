@@ -1,548 +1,309 @@
 @import "tailwindcss";
 
 /*
- * Every colour, font, corner radius and speed below comes from src/brand/brand.ts, which the root
- * layout writes onto <html> as --brand-* variables. A new brand needs no change in this file.
+ * Every colour, font and corner below comes from src/brand/brand.ts, which the root layouts write
+ * onto <html> as --brand-* variables. A new brand needs no change in this file.
  */
 @theme inline {
   --color-*: initial;
+  --color-indigo: var(--brand-indigo);
+  --color-indigo-deep: var(--brand-indigo-deep);
+  --color-indigo-strong: var(--brand-indigo-strong);
+  --color-indigo-wash: var(--brand-indigo-wash);
+  --color-ink: var(--brand-ink);
+  --color-ink-soft: var(--brand-ink-soft);
+  --color-line: var(--brand-line);
+  --color-line-strong: var(--brand-line-strong);
+  --color-cotton: var(--brand-cotton);
+  --color-cotton-deep: var(--brand-cotton-deep);
+  --color-paper: var(--brand-paper);
+  --color-saffron: var(--brand-saffron);
+  --color-terracotta: var(--brand-terracotta);
+  --color-leaf: var(--brand-leaf);
+  --color-leaf-wash: var(--brand-leaf-wash);
+  --color-madder: var(--brand-madder);
+  --color-madder-wash: var(--brand-madder-wash);
+  --color-chart-one: var(--brand-chart-one);
+  --color-chart-two: var(--brand-chart-two);
+
+  /* The cloth a thing lies on. Set by [data-cloth]. */
+  --color-ground: var(--cloth-ground);
+  --color-on-ground: var(--cloth-text);
+  --color-on-ground-soft: var(--cloth-soft);
+  --color-knot: var(--cloth-knot);
+  --color-spot: var(--cloth-spot);
+
   --font-*: initial;
-  --color-surface: var(--brand-surface);
-  --color-ink: var(--brand-on-surface);
-  --color-deep: var(--brand-deep);
-  --color-line: var(--line);
-  --color-level1: var(--brand-level1);
-  --color-level2: var(--brand-level2);
-  --color-level3: var(--brand-level3);
-  --color-level4: var(--brand-level4);
-  --color-level5: var(--brand-level5);
-  --font-sans: var(--brand-font);
+  --font-heading: var(--brand-font-heading);
+  --font-text: var(--brand-font-text);
+
+  --radius-*: initial;
   --radius-brand: var(--brand-radius);
+  --radius-full: 9999px;
+
+  --text-*: initial;
+  --text-small: 1rem;
+  --text-small--line-height: 1.5;
+  --text-note: 1.0625rem;
+  --text-note--line-height: 1.5;
+  --text-body: 1.1875rem;
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.25rem, 0.4vw + 1.15rem, 1.4375rem);
+  --text-lead--line-height: 1.5;
+  --text-title-s: 1.4375rem;
+  --text-title-s--line-height: 1.25;
+  --text-title-m: clamp(1.625rem, 0.8vw + 1.4rem, 2rem);
+  --text-title-m--line-height: 1.18;
+  --text-title-l: clamp(2rem, 2vw + 1.45rem, 3.125rem);
+  --text-title-l--line-height: 1.1;
+  --text-title-xl: clamp(2.625rem, 4vw + 1.35rem, 4.75rem);
+  --text-title-xl--line-height: 1.02;
+
+  --animate-appear: appear 0.3s 0.4s both;
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  --animate-tie: tie 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  @keyframes tie {
+    from {
+      transform: scale(0);
+    }
+  }
 }
 
-/* ---------- Base ---------- */
+@layer base {
+  :root {
+    color-scheme: light;
+    accent-color: var(--brand-indigo);
+    --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  }
 
-:root {
-  color-scheme: light;
-  --gutter: clamp(1.5rem, 6vw, 7rem);
-  --figure: min(38vw, 35rem, 76vh);
-  /* What is left for words beside the figure, with a gap between them. */
-  --words: min(44rem, calc(100vw - 2 * var(--gutter) - var(--figure) - 4.5rem));
-}
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
 
-/* A level sets its own background, text, quieter text and hairline. 0 is the plain light page. */
-[data-level] {
-  background: var(--bg);
-  color: var(--fg);
-}
-[data-level="0"] {
-  --bg: var(--brand-surface);
-  --fg: var(--brand-on-surface);
-  --soft: var(--brand-soft-on-surface);
-  --line: var(--brand-line-on-surface);
-}
-[data-level="1"] {
-  --bg: var(--brand-level1);
-  --fg: var(--brand-on-level1);
-  --soft: var(--brand-soft-on-level1);
-  --line: var(--brand-line-on-level1);
-}
-[data-level="2"] {
-  --bg: var(--brand-level2);
-  --fg: var(--brand-on-level2);
-  --soft: var(--brand-soft-on-level2);
-  --line: var(--brand-line-on-level2);
-}
-[data-level="3"] {
-  --bg: var(--brand-level3);
-  --fg: var(--brand-on-level3);
-  --soft: var(--brand-soft-on-level3);
-  --line: var(--brand-line-on-level3);
-}
-[data-level="4"] {
-  --bg: var(--brand-level4);
-  --fg: var(--brand-on-level4);
-  --soft: var(--brand-soft-on-level4);
-  --line: var(--brand-line-on-level4);
-}
-[data-level="5"] {
-  --bg: var(--brand-level5);
-  --fg: var(--brand-on-level5);
-  --soft: var(--brand-soft-on-level5);
-  --line: var(--brand-line-on-level5);
-}
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background: var(--brand-cotton);
+    color: var(--brand-ink);
+    font-family: var(--brand-font-text);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--brand-font-heading);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
 
-body {
-  min-height: 100dvh;
-  background: var(--brand-surface);
-  color: var(--brand-on-surface);
-  font-family: var(--brand-font);
-  font-size: 1.1875rem;
-  line-height: 1.65;
-  /* The font has one weight. Without this, browsers draw a false bold. */
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
+  /* Borders use the hairline colour unless a class says otherwise. */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--brand-line);
+  }
 
-p {
-  text-wrap: pretty;
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select,
+  label:has(input[type="checkbox"], input[type="radio"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--brand-indigo));
+    outline-offset: 3px;
+  }
+  main:focus {
+    outline: none;
+  }
 }
 
-a {
+/* ---------- Cloth ---------- */
+
+@utility cloth {
+  --focus: var(--cloth-spot);
+  background-color: var(--cloth-ground);
+  color: var(--cloth-text);
+  /* The weave of handloom cotton, just visible. */
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--cloth-text) 3.5%, transparent) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--cloth-text) 2.5%, transparent) 0 1px, transparent 1px 4px);
+}
+
+/* Two woven stripes along the lower edge, where a cloth ends. */
+@utility cloth-end {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.75rem;
+    height: 0.5rem;
+    border-block: 2px solid var(--cloth-knot);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+
+/* ---------- Layout ---------- */
+
+@utility wrap {
+  width: 100%;
+  max-width: calc(80rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility band {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+/* A plain link in running text. */
+@utility link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.28em;
-}
-a:hover {
-  text-decoration-thickness: 2px;
-}
-
-:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
-}
-
-main:focus {
-  outline: none;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 0.15s;
+  &:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
 }
 
 .skip-link {
   position: absolute;
   top: -6rem;
   left: var(--gutter);
-  z-index: 10;
-  padding: 0.75rem 1.25rem;
-  background: var(--brand-deep);
-  color: var(--brand-surface);
+  z-index: 60;
+  padding: 0.6rem 1.1rem;
+  background: var(--brand-indigo-deep);
+  color: var(--brand-cotton);
 }
 .skip-link:focus {
-  top: 1rem;
+  top: 0.75rem;
 }
 
-/* ---------- Header and logo ---------- */
-
-.page {
-  position: relative;
+/* The page knows at once whether someone is logged in, before any script of ours has loaded. */
+html:not([data-member]) .if-member,
+html[data-member] .if-visitor,
+html:not([data-member="admin"]) .if-admin {
+  display: none !important;
 }
 
-.site-header {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.75rem var(--gutter);
-}
-.site-header ul {
-  display: flex;
-  gap: 2rem;
-}
-[aria-current="page"] {
-  text-decoration: none;
-}
+/* ---------- Text written by people: lessons, articles, long pages ---------- */
 
-.logo-link {
-  text-decoration: none;
+.prose {
+  overflow-wrap: break-word;
 }
-.logo-text {
-  font-size: 1.375rem;
+.prose > * + * {
+  margin-top: 1.05em;
 }
-.logo-tagline {
-  margin-left: 0.4em;
-  font-size: 0.8em;
+.prose :is(h2, h3, h4) {
+  margin-top: 1.9em;
 }
-.logo-file {
-  display: block;
-  width: auto;
-  height: 2.5rem;
-}
-.site-header:has(.logo-file),
-.site-footer-own:has(.logo-file) {
-  align-items: center;
-}
-
-/* ---------- Words ---------- */
-
-/* Sized so that each Hindi line stays whole beside the figure, and on the narrowest phones. */
-.headline {
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  line-height: 1.34;
-}
-.headline-line {
-  display: block;
-  white-space: nowrap;
-}
-.headline-english {
-  display: block;
-  margin-top: 0.7em;
-  font-size: clamp(1.4rem, 1.95vw, 1.9rem);
-  line-height: 1.4;
-  text-wrap: balance;
-}
-.invitation {
-  margin-top: 1rem;
-  max-width: 34rem;
-  text-wrap: balance;
-}
-.word {
-  font-size: clamp(1.3rem, 1.7vw, 1.6rem);
-  line-height: 1.4;
-}
-.word span {
-  margin-left: 0.6em;
-}
-.question {
+.prose :is(h2, h3, h4) + * {
   margin-top: 0.6em;
-  font-size: clamp(2rem, 3.7vw, 3.5rem);
-  line-height: 1.22;
-  text-wrap: balance;
 }
-.question-hindi {
-  margin-top: 0.9em;
-  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
-  line-height: 1.6;
-  text-wrap: balance;
-}
-.go {
-  margin-top: 2.25rem;
-  font-size: 1.25rem;
-}
-
-/* ---------- The figure: the only thing that moves ---------- */
-
-.figure {
-  position: relative;
-  width: var(--figure);
-  aspect-ratio: 1;
-  /* The turning layer is square, so its corners would otherwise widen the page. */
-  overflow: hidden;
-  overflow: clip;
-  pointer-events: none;
-}
-.figure svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.ring {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.34;
-  transition:
-    opacity var(--brand-step) ease,
-    stroke-width var(--brand-step) ease;
-}
-.centre {
-  fill: currentColor;
-  opacity: 0.34;
-  transition: opacity var(--brand-step) ease;
-}
-.orbit {
-  position: absolute;
-  inset: 0;
-  animation: turn var(--turn, var(--brand-turn1)) linear infinite;
-}
-.dot {
-  position: absolute;
-  top: 2.5%;
-  left: 50%;
-  width: 0.75rem;
-  height: 0.75rem;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: currentColor;
-  transition: top var(--brand-step) ease-in-out;
-}
-
-/* Where the dot sits on each ring (50% less the ring's radius, see RING_RADII), and which ring is bright. */
-[data-ring="2"] .dot {
-  top: 13.5%;
-}
-[data-ring="3"] .dot {
-  top: 24.5%;
-}
-[data-ring="4"] .dot {
-  top: 35.5%;
-}
-[data-ring="5"] .dot {
-  top: 50%;
-}
-[data-ring="1"] [data-level-ring="1"],
-[data-ring="2"] [data-level-ring="2"],
-[data-ring="3"] [data-level-ring="3"],
-[data-ring="4"] [data-level-ring="4"] {
-  opacity: 1;
-  stroke-width: 2px;
-}
-[data-ring="5"] .centre {
-  opacity: 1;
-}
-
-/* Level pages stay on one ring, so their speed is set here. The home page sets it while scrolling. */
-.figure[data-ring="2"] {
-  --turn: var(--brand-turn2);
-}
-.figure[data-ring="3"] {
-  --turn: var(--brand-turn3);
-}
-.figure[data-ring="4"] {
-  --turn: var(--brand-turn4);
-}
-.figure[data-ring="5"] .orbit {
-  animation: none;
-}
-
-@keyframes turn {
-  from {
-    transform: rotate(35deg);
-  }
-  to {
-    transform: rotate(395deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .orbit {
-    animation: none;
-    transform: rotate(35deg);
-  }
-  .dot,
-  .ring,
-  .centre {
-    transition: none;
-  }
-}
-
-/* ---------- Home: one screen per level ---------- */
-
-.screen {
-  position: relative;
-  padding-inline: var(--gutter);
-}
-.screen-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  max-width: var(--words);
-  min-height: 100vh;
-  min-height: 100svh;
-  padding-block: 6rem;
-}
-.together {
-  max-width: var(--words);
-  padding-bottom: 28vh;
-}
-.together .go {
-  display: inline-block;
-  margin-top: 1rem;
-}
-
-/*
- * Wide screens: the figure is fixed to the window, and each screen shows it only within its own edges.
- * So it seems to be one still figure that changes colour as the levels pass behind it.
- */
-@media (min-width: 56.25rem) {
-  .screen {
-    clip-path: inset(0);
-  }
-  .screen .figure {
-    position: fixed;
-    top: 50vh;
-    right: var(--gutter);
-    translate: 0 -50%;
-  }
-}
-
-/* ---------- Level pages ---------- */
-
-.inquiry {
-  --top: clamp(8rem, 21vh, 14rem);
-  display: grid;
-  grid-template-columns: var(--words) 1fr;
-  align-items: start;
-  padding: var(--top) var(--gutter) 16vh;
-}
-.inquiry .figure {
-  position: sticky;
-  top: calc(50vh - var(--figure) / 2);
-  grid-row: 1;
-  grid-column: 2;
-  justify-self: end;
-  margin-top: calc(50vh - var(--figure) / 2 - var(--top));
-}
-.inquiry-text {
-  grid-row: 1;
-  grid-column: 1;
-}
-.part {
-  display: grid;
-  grid-template-columns: 13.5rem minmax(0, 1fr);
-  gap: 0.35rem 1.75rem;
-  margin-top: 2.25rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
-  font-size: 1.3125rem;
-  line-height: 1.6;
-}
-.question-hindi + .part {
-  margin-top: 5rem;
-}
-.passage,
-.long-read {
-  margin-top: 4rem;
-  padding-top: 2.5rem;
-  border-top: 1px solid var(--line);
-}
-.passage blockquote {
-  font-size: 1.625rem;
-  line-height: 1.75;
-}
-.passage figcaption,
-.long-read-author {
-  margin-top: 1rem;
-  color: var(--soft);
-}
-.long-read h2 {
-  font-size: 2rem;
-  line-height: 1.3;
-}
-.long-read p:not(.long-read-author) {
-  margin-top: 1.3em;
-  font-size: 1.3125rem;
-  line-height: 1.7;
-}
-.inward {
-  margin-top: 5.5rem;
-  font-size: clamp(1.75rem, 2.8vw, 2.6rem);
-  line-height: 1.3;
-}
-.care {
-  margin-top: 2.5rem;
-  font-size: 1.0625rem;
-}
-
-/* ---------- Source, Contact and not found ---------- */
-
-.plain {
-  min-height: 78vh;
-  padding: clamp(8rem, 21vh, 14rem) var(--gutter) 16vh;
-}
-.plain .question {
+.prose > :first-child {
   margin-top: 0;
 }
-.plain > .go {
-  display: inline-block;
+.prose h2 {
+  font-size: var(--text-title-m);
+  line-height: 1.2;
 }
-.reading {
-  max-width: 41rem;
-  margin-top: 3rem;
-  font-size: 1.3125rem;
-  line-height: 1.7;
+.prose h3 {
+  font-size: var(--text-title-s);
+  line-height: 1.3;
 }
-.reading p + p {
-  margin-top: 1.35em;
+.prose h4 {
+  font-size: 1.25rem;
 }
-
-.contact {
-  display: grid;
-  grid-template-columns: minmax(0, 38rem) minmax(0, 21rem);
-  gap: 3rem clamp(3rem, 8vw, 8rem);
-  margin-top: 3.5rem;
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
-.contact aside h2 {
-  font-size: 1.3125rem;
+.prose a:hover {
+  text-decoration-thickness: 2px;
 }
-.contact aside p {
-  margin-top: 0.75rem;
-  font-size: 1.0625rem;
+.prose strong {
+  font-weight: 600;
 }
-.form-space {
-  min-height: 40rem;
+.prose :is(ul, ol) {
+  padding-left: 1.35em;
 }
-.form {
-  display: grid;
-  gap: 1.75rem;
-}
-.form-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem;
-}
-.field {
-  display: block;
-  width: 100%;
-  min-height: 3.25rem;
-  margin-top: 0.4rem;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--soft);
-  border-radius: var(--brand-radius);
-  background: transparent;
-  font-size: 1.1875rem;
-}
-.field:focus {
-  outline: 2px solid currentColor;
-  outline-offset: 1px;
-}
-textarea.field {
-  min-height: 11rem;
-  resize: vertical;
-}
-.note {
-  color: var(--soft);
-  font-size: 1.0625rem;
-}
-.alert {
-  padding: 0.25rem 0 0.25rem 1.25rem;
-  border-left: 2px solid currentColor;
-}
-.alert ul {
-  margin-top: 0.25rem;
-  padding-left: 1.1rem;
+.prose ul {
   list-style: disc;
 }
-.button {
-  min-height: 3.25rem;
-  padding: 0.6rem 1.75rem;
-  border-radius: var(--brand-radius);
-  background: var(--fg);
-  color: var(--bg);
-  font-size: 1.1875rem;
-  cursor: pointer;
+.prose ol {
+  list-style: decimal;
 }
-.button:hover {
-  background: var(--brand-deep);
+.prose li::marker {
+  color: var(--brand-ink-soft);
 }
-.button[aria-disabled="true"] {
-  opacity: 0.6;
+.prose li + li {
+  margin-top: 0.45em;
 }
-
-/* ---------- Footer ---------- */
-
-.site-footer {
-  border-top: 1px solid var(--line);
+.prose li > :is(ul, ol) {
+  margin-top: 0.45em;
 }
-.site-footer-own {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.25rem 3rem;
-  padding: 3.5rem var(--gutter) 3rem;
+.prose blockquote {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--brand-line-strong);
 }
-.site-footer-own ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
+.prose :is(blockquote, .note, .tint) > * + * {
+  margin-top: 0.7em;
+}
+.prose hr {
+  margin-block: 2.5em;
+}
+.prose code {
+  font-size: 0.92em;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--brand-line);
+  background: var(--brand-paper);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-note);
+}
+.prose :is(th, td) {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--brand-line);
+  text-align: left;
+  vertical-align: top;
+}
+.prose :is(img, video) {
+  max-width: 100%;
+  height: auto;
 }
 
 /*
@@ -550,144 +311,40 @@ textarea.field {
  * their --swc-* tokens. The package's stylesheet is imported before this file.
  */
 :root {
-  --swc-text: var(--brand-on-surface);
-  --swc-muted: var(--brand-soft-on-surface);
-  --swc-accent: var(--brand-deep);
-  --swc-accent-text: var(--brand-surface);
-  --swc-focus: var(--brand-deep);
-  --swc-border: var(--brand-line-on-surface);
-  --swc-surface: var(--brand-surface);
-  --swc-card: var(--brand-surface);
+  --swc-text: var(--brand-ink);
+  --swc-muted: var(--brand-ink-soft);
+  --swc-accent: var(--brand-indigo);
+  --swc-accent-text: var(--brand-cotton);
+  --swc-focus: var(--brand-indigo);
+  --swc-border: var(--brand-line);
+  --swc-surface: var(--brand-cotton);
+  --swc-card: var(--brand-paper);
   --swc-radius: var(--brand-radius);
   --swc-gutter: var(--gutter);
-  --swc-max-width: 90rem;
+  --swc-max-width: calc(80rem + 2 * var(--gutter));
 }
 .site-footer .swc-footer {
   --swc-footer-bg: transparent;
-  --swc-footer-text: var(--brand-on-level4);
-  --swc-footer-muted: var(--brand-soft-on-level4);
-  --swc-border: var(--brand-line-on-level4);
-  --swc-footer-focus: var(--brand-on-level4);
+  --swc-footer-text: var(--cloth-text);
+  --swc-footer-muted: var(--cloth-soft);
+  --swc-border: color-mix(in srgb, var(--cloth-text) 22%, transparent);
+  --swc-footer-focus: var(--cloth-text);
 }
 
-/* The header lies over the top of a page, and the package's page starts at its very top. */
-.ecosystem {
-  padding-top: 5.5rem;
-}
-
-/* ---------- The hidden /brand page ---------- */
-
-.brand-check h2 {
-  margin: 5rem 0 1.25rem;
-  font-size: 1.75rem;
-}
-.brand-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-top: 1.25rem;
-}
-.brand-row > .brand-box {
-  flex: 1 1 19rem;
-}
-.brand-box {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  padding: 2rem;
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-.brand-box .figure {
-  width: 13rem;
-}
-.brand-icons {
-  align-items: end;
-}
-.brand-form {
-  max-width: 32rem;
-  margin-top: 1.5rem;
-}
-
-/* ---------- Narrower screens: headings above their text ---------- */
-
-@media (max-width: 82rem) {
-  .part {
-    display: block;
-    font-size: 1.25rem;
-  }
-  .part h2 {
-    margin-bottom: 0.35rem;
-    font-size: 1.5rem;
-  }
-}
-
-/* ---------- Phones and small tablets ---------- */
-
-@media (max-width: 56.24rem) {
-  :root {
-    --figure: min(44vw, 13rem);
-  }
-  .site-header,
-  .site-header:has(.logo-file) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
-    padding-block: 1.1rem;
-  }
-  .site-header ul {
-    gap: 1.5rem;
-  }
-  .headline {
-    font-size: min(10.2vw, 4.5rem);
-  }
-  .screen .figure {
-    margin-left: auto;
-    transform: translateY(6.5rem);
-  }
-  .screen-text {
-    justify-content: flex-end;
-    max-width: 38rem;
-    min-height: calc(100vh - var(--figure));
-    min-height: calc(100svh - var(--figure));
-    padding-block: 9rem 12vh;
-  }
-  .together {
-    max-width: 38rem;
-    padding-bottom: 6rem;
-  }
-  .inquiry {
-    display: block;
-    padding-top: 6.5rem;
-    padding-bottom: 6rem;
-  }
-  .inquiry .figure {
-    position: relative;
-    top: 0;
-    margin: 0 0 2.5rem auto;
-  }
-  .question-hindi + .part {
-    margin-top: 3.5rem;
-  }
-  .plain {
-    padding-top: 9rem;
-    padding-bottom: 6rem;
-  }
-  .contact {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 34rem) {
-  .form-pair {
-    grid-template-columns: minmax(0, 1fr);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 @media print {
-  .site-header nav,
+  .site-header,
   .site-footer,
-  .figure {
-    display: none;
+  .no-print {
+    display: none !important;
   }
 }

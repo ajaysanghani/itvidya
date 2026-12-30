@@ -1,0 +1,30 @@
+[
+  { "pillar": "Inner Awareness & Transformation", "domains": [
+    { "slug": "self-awareness", "name": "Self-awareness", "summary": "Noticing how you think, feel and act, and what lies behind it." },
+    { "slug": "thoughts-and-emotions", "name": "Understanding thoughts and emotions", "summary": "Seeing thoughts as thoughts, and reading what a feeling is telling you." },
+    { "slug": "emotional-intelligence", "name": "Emotional intelligence", "summary": "Naming feelings, calming them and responding with care." },
+    { "slug": "inner-wellbeing", "name": "Inner wellbeing", "summary": "Rest, attention, gratitude and the everyday conditions for feeling well." },
+    { "slug": "beliefs-and-assumptions", "name": "Beliefs and assumptions", "summary": "Finding the quiet ideas that shape your choices, and testing them." },
+    { "slug": "habits-and-change", "name": "Habits and behavioural change", "summary": "How habits work, and how to grow or loosen them with patience." },
+    { "slug": "purpose-and-meaning", "name": "Purpose and meaning", "summary": "What matters to you, and how to give it a place in ordinary days." }
+  ] },
+  { "pillar": "Integral Thinking", "domains": [
+    { "slug": "critical-thinking", "name": "Critical thinking", "summary": "Telling facts from stories, and asking how we know." },
+    { "slug": "creative-thinking", "name": "Creative thinking", "summary": "Finding more options than the first two that come to mind." },
+    { "slug": "systems-thinking", "name": "Systems thinking", "summary": "Parts, connections, loops and delays, and what they do together." },
+    { "slug": "holistic-understanding", "name": "Holistic understanding", "summary": "Seeing the whole situation that a question belongs to." },
+    { "slug": "multiple-perspectives", "name": "Multiple perspectives", "summary": "Looking from where other people stand, and stating their view fairly." },
+    { "slug": "cause-and-effect", "name": "Cause-and-effect relationships", "summary": "Looking beneath the first cause, and past the first result." },
+    { "slug": "ethical-reasoning", "name": "Ethical reasoning", "summary": "Weighing results, duties, character and care when a choice affects others." },
+    { "slug": "long-term-thinking", "name": "Long-term thinking", "summary": "Choosing with later years, and later generations, in mind." }
+  ] },
+  { "pillar": "Conscious Living & Relationships", "domains": [
+    { "slug": "communication", "name": "Communication", "summary": "Listening so that people feel heard, and speaking so that you can be." },
+    { "slug": "family-relationships", "name": "Family relationships", "summary": "Living closely with people we did not always choose." },
+    { "slug": "empathy-and-cooperation", "name": "Empathy and cooperation", "summary": "Understanding others and getting things done together." },
+    { "slug": "conflict-resolution", "name": "Conflict resolution", "summary": "Disagreeing without breaking what matters, and finding the way back." },
+    { "slug": "conscious-leadership", "name": "Conscious leadership", "summary": "Using influence with self-awareness, fairness and care." },
+    { "slug": "social-responsibility", "name": "Social responsibility", "summary": "Your part in the lives of people you may never meet." },
+    { "slug": "human-nature-harmony", "name": "Human-nature harmony", "summary": "Living as part of nature: soil, water, other beings and what we use." }
+  ] }
+]

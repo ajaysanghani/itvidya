@@ -1,2 +1,7 @@
-/* The font named in brand.ts. The package holds both the Hindi and the English letters. */
-@import "@fontsource/tiro-devanagari-hindi/index.css";
+/*
+ * The two families named in brand.ts, for every script they have. Browsers fetch only the scripts a
+ * page uses, so Hindi costs nothing on an English page. Latin letters come from fonts.ts instead.
+ */
+@import "@fontsource-variable/eczar/index.css";
+@import "@fontsource/mukta/400.css";
+@import "@fontsource/mukta/600.css";

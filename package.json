@@ -12,22 +12,41 @@
     "check:brand": "node scripts/check-brand.mjs"
   },
   "dependencies": {
-    "@fontsource/tiro-devanagari-hindi": "^5.3.1",
+    "@fontsource-variable/eczar": "^6.0.0",
+    "@fontsource/eczar": "^5.3.1",
+    "@fontsource/mukta": "^6.0.0",
+    "@hookform/resolvers": "^7.0.34",
     "@sasarjan/web-core": "0.3.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.96.0",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "micromark-extension-gfm": "^3.0.0",
     "next": "16.4.6",
+    "radix-ui": "^1.10.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "server-only": "0.0.1"
+    "react-hook-form": "^7.94.0",
+    "server-only": "0.0.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "^4",
-    "@types/node": "^20",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=20.9.0"

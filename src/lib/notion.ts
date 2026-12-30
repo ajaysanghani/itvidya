@@ -1,5 +1,5 @@
 import "server-only";
-import type { ContactFields } from "./contact";
+import type { ContactValues } from "./schemas";
 
 /** Notion allows at most 2000 characters per rich text item. */
 const CHUNK = 2000;
@@ -18,7 +18,7 @@ function chunkText(text: string) {
 }
 
 /** Saves a contact message as a row in the shared leads database. True only if Notion accepted it. */
-export async function saveContactLead(lead: ContactFields & { page: string; referrer: string }): Promise<boolean> {
+export async function saveContactLead(lead: ContactValues & { page: string; referrer: string }): Promise<boolean> {
   const token = process.env.NOTION_TOKEN?.trim();
   const databaseId = process.env.NOTION_LEADS_DATABASE_ID?.trim();
   if (!token || !databaseId) {

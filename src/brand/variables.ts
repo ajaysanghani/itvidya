@@ -1,25 +1,20 @@
 import type { CSSProperties } from "react";
-import { brand, levelColors, type Level } from "./brand";
+import { brand, type Cloth } from "./brand";
+import { fontVariables } from "./fonts";
 
-const levels: Level[] = [0, 1, 2, 3, 4, 5];
+const kebab = (name: string) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
-/** The brand as CSS variables. The root layout puts them on <html>, and globals.css uses them. */
+/** The brand as CSS variables. The root layouts put them on <html>, and globals.css uses them. */
 export const brandVariables = {
-  "--brand-deep": brand.colors.deep,
-  ...Object.fromEntries(
-    levels.flatMap((level) => {
-      const { background, text, softText, line } = levelColors(level);
-      const name = level === 0 ? "surface" : `level${level}`;
-      return [
-        [`--brand-${name}`, background],
-        [`--brand-on-${name}`, text],
-        [`--brand-soft-on-${name}`, softText],
-        [`--brand-line-on-${name}`, line],
-      ];
-    }),
-  ),
-  "--brand-font": brand.fonts.text,
+  ...Object.fromEntries(Object.entries(brand.colors).map(([name, value]) => [`--brand-${kebab(name)}`, value])),
+  ...fontVariables,
   "--brand-radius": brand.radius,
-  "--brand-step": `${brand.motion.stepMs}ms`,
-  ...Object.fromEntries(brand.motion.turnSeconds.map((seconds, i) => [`--brand-turn${i + 1}`, `${seconds}s`])),
 } as CSSProperties;
+
+/** The colours of each cloth, as rules for globals.css: [data-cloth="indigo"] { … } */
+export const clothRules = (Object.keys(brand.cloths) as Cloth[])
+  .map((cloth) => {
+    const { ground, text, soft, knot, spot } = brand.cloths[cloth];
+    return `[data-cloth="${cloth}"]{--cloth-ground:${ground};--cloth-text:${text};--cloth-soft:${soft};--cloth-knot:${knot};--cloth-spot:${spot}}`;
+  })
+  .join("");

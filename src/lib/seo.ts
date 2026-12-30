@@ -1,42 +1,56 @@
 import type { Metadata } from "next";
-import { home, site } from "@/content/site";
+import { defaultLang, languages, localPath, openLanguages, type Lang } from "@/i18n/config";
+import { site } from "@/site";
 
 interface PageMetaInput {
   title: string;
   description: string;
-  /** Path beginning with "/", used for the canonical URL. */
+  /** The English path, beginning with "/". The canonical and the other languages' addresses follow from it. */
   path: string;
-  /** Leave out the "| IT Vidya" suffix (used on the home page). */
+  lang?: Lang;
+  /** Leave out the "| ITVidya" suffix (used on the home page). */
   absoluteTitle?: boolean;
-  /** The page's folder has its own opengraph-image file. */
-  ownImage?: boolean;
+  /** The address of the picture that is shown when someone shares the page. */
+  image?: string;
+  type?: "website" | "article";
 }
 
-export function absoluteUrl(path: string): string {
-  return `${site.url}${path === "/" ? "" : path}`;
-}
+export const absoluteUrl = (path: string): string => `${site.url}${path === "/" ? "" : path}`;
 
-export function pageMetadata({ title, description, path, absoluteTitle, ownImage }: PageMetaInput): Metadata {
+export function pageMetadata({
+  title,
+  description,
+  path,
+  lang = defaultLang,
+  absoluteTitle,
+  image = "/share/site/home",
+  type = "website",
+}: PageMetaInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
-  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: home.headline };
+  const picture = { url: image, width: 1200, height: 630, alt: title };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: {
+      canonical: localPath(lang, path),
+      ...(openLanguages.length > 1 ? { languages: Object.fromEntries(openLanguages.map((l) => [l, localPath(l, path)])) } : {}),
+    },
     openGraph: {
       title: fullTitle,
       description,
-      url: path,
+      url: localPath(lang, path),
       siteName: site.name,
-      locale: site.locale,
-      type: "website",
-      ...(ownImage ? {} : { images: [image] }),
+      locale: languages[lang].locale,
+      type,
+      images: [picture],
     },
-    twitter: {
-      card: "summary_large_image",
-      title: fullTitle,
-      description,
-      ...(ownImage ? {} : { images: [image.url] }),
-    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [picture.url] },
   };
 }
+
+/** Where a page belongs, for search engines. */
+export const breadcrumbs = (items: { name: string; url: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((item, i) => ({ "@type": "ListItem", position: i + 1, name: item.name, item: item.url })),
+});
