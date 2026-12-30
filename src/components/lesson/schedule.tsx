@@ -18,8 +18,8 @@ export async function Schedule({ programme, enrolment, here, compact }: Schedule
   const { learn, programme: words } = await getText();
   const lang = await currentLang();
   const progress = progressOf(enrolment, programme);
-  const first = dayInIndia(new Date(enrolment.enrolledOn ?? Date.now()));
   const today = dayInIndia();
+  const first = enrolment.enrolledOn ? dayInIndia(new Date(enrolment.enrolledOn)) : today;
   const when = (day: number) => {
     const date = addDays(first, day - 1);
     if (date === today) return learn.today;

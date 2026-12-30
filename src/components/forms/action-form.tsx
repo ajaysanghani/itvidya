@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type SyntheticEvent } from "react";
 import { FormProvider, useForm, type DefaultValues, type FieldValues, type Path } from "react-hook-form";
 import type { ZodType } from "zod";
 import { Button } from "@/components/ui/button";
@@ -90,32 +90,31 @@ export function ActionForm<Values extends FieldValues, Data = undefined>({
     if (problem || (thanks && status === "sent")) message.current?.focus();
   }, [problem, status, thanks]);
 
-  const send = form.handleSubmit(
-    async (values) => {
-      if (status === "sending") return;
-      setStatus("sending");
-      setProblem(undefined);
-      try {
-        const result = await action(values, { homepage: honeypot.current?.value ?? "", elapsed: performance.now() - opened.current });
-        // An action that sends the visitor to another page gives no answer.
-        if (!result) return;
-        if (result.ok) {
-          setStatus("sent");
-          form.reset(clear ? defaults : values);
-          onDone?.(result.data as Data);
-          return;
-        }
-        const fields = Object.entries(result.fields ?? {});
-        fields.forEach(([name, key], i) => form.setError(name as Path<Values>, { message: key }, { shouldFocus: i === 0 }));
-        if (result.error || !fields.length) setProblem(result.error ?? "failed");
-        setStatus("idle");
-      } catch {
-        setProblem(forms.failed);
-        setStatus("idle");
+  const submitValues = async (values: Values) => {
+    if (status === "sending") return;
+    setStatus("sending");
+    setProblem(undefined);
+    try {
+      const result = await action(values, { homepage: honeypot.current?.value ?? "", elapsed: performance.now() - opened.current });
+      // An action that sends the visitor to another page gives no answer.
+      if (!result) return;
+      if (result.ok) {
+        setStatus("sent");
+        form.reset(clear ? defaults : values);
+        onDone?.(result.data as Data);
+        return;
       }
-    },
-    () => setProblem(undefined),
-  );
+      const fields = Object.entries(result.fields ?? {});
+      fields.forEach(([name, key], i) => form.setError(name as Path<Values>, { message: key }, { shouldFocus: i === 0 }));
+      if (result.error || !fields.length) setProblem(result.error ?? "failed");
+      setStatus("idle");
+    } catch {
+      setProblem(forms.failed);
+      setStatus("idle");
+    }
+  };
+  // Made when the form is sent, not while it is drawn, because it reads refs and the clock.
+  const send = (event: SyntheticEvent<HTMLFormElement>) => form.handleSubmit(submitValues, () => setProblem(undefined))(event);
 
   if (thanks && status === "sent") {
     return (

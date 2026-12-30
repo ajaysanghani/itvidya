@@ -50,9 +50,9 @@ export function AccountMenu() {
             </Link>
           </DropdownMenu.Item>
           <DropdownMenu.Item asChild className="if-admin">
-            <a href="/admin" className={itemStyle}>
+            <Link href="/admin" prefetch={false} className={itemStyle}>
               {nav.admin}
-            </a>
+            </Link>
           </DropdownMenu.Item>
           <DropdownMenu.Separator className="my-1.5 border-t" />
           <DropdownMenu.Item className={itemStyle} onSelect={() => void leave(path("/"))}>
@@ -115,9 +115,9 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
                 </li>
               ))}
               <li className="if-admin">
-                <a href="/admin" className={big}>
+                <Link href="/admin" prefetch={false} className={big}>
                   {nav.admin}
-                </a>
+                </Link>
               </li>
             </ul>
             <div className="if-visitor mt-8 grid gap-3">

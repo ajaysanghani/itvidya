@@ -2,6 +2,7 @@
 /**
  * Crawls a running IT Vidya site and verifies that every internal link
  * resolves (HTTP 200) and that every in-page #anchor target exists.
+ * A private page may instead send the visitor to log in, if it then brings them back.
  *
  * Usage:
  *   npm run build && npm run start        # in one terminal
@@ -29,11 +30,25 @@ function normalise(href, from) {
   return { path: url.pathname, hash: url.hash.slice(1), full: url.pathname + url.search };
 }
 
+/** The login page a private page redirects to, or null if the redirect is anything else. */
+function loginFor(path, res) {
+  const location = res.headers.get("location");
+  if (![302, 303, 307].includes(res.status) || !location) return null;
+  const url = new URL(location, BASE + path);
+  const isLogin = url.origin === new URL(BASE).origin && /^(?:\/(?:hi|gu))?\/login$/.test(url.pathname);
+  return isLogin && url.searchParams.get("next") === path ? url.pathname : null;
+}
+
 while (queue.length) {
   const path = queue.shift();
   if (seen.has(path)) continue;
   seen.add(path);
   const res = await fetch(BASE + path, { redirect: "manual" });
+  const login = loginFor(path, res);
+  if (login) {
+    queue.push(login);
+    continue;
+  }
   if (res.status !== 200) {
     failures.push(`${res.status} ${path}`);
     continue;

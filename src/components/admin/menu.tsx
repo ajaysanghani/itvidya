@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { useState, type ReactNode } from "react";
@@ -67,9 +68,9 @@ function Links({ onChoose }: { onChoose?: () => void }) {
       </nav>
       <div className="mt-8 border-t pt-4 text-note lg:mt-auto">
         {/* The site has a frame of its own, so this loads it anew. */}
-        <a href="/dashboard" className="block rounded-brand px-3 py-1.5 hover:bg-indigo-wash">
+        <Link href="/dashboard" prefetch={false} className="block rounded-brand px-3 py-1.5 hover:bg-indigo-wash">
           Back to the site
-        </a>
+        </Link>
         <button type="button" onClick={() => void leave()} className="block w-full rounded-brand px-3 py-1.5 text-left hover:bg-indigo-wash">
           Log out
         </button>

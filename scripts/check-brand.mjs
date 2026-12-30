@@ -61,7 +61,7 @@ try {
   }
   const load = (name) => import(pathToFileURL(path.join(temp, `${name}.mjs`)).href);
   const { contrast } = await load("derive");
-  const { brand, levelColors } = await load("brand");
+  const { brand } = await load("brand");
 
   let pairs = 0;
   const pair = (what, text, background) => {
@@ -69,22 +69,33 @@ try {
     const ratio = contrast(text, background);
     if (ratio < 4.5) problems.push(`${what} is hard to read: ${text} on ${background} is ${ratio.toFixed(1)} to 1, and it needs 4.5.`);
   };
-  for (const level of [0, 1, 2, 3, 4, 5]) {
-    const { background, text, softText } = levelColors(level);
-    const where = level === 0 ? "the light page" : `level ${level}`;
-    pair(`Text on ${where}`, text, background);
-    // Quieter text appears on the light pages, on level pages with a source passage, and in the footer (level 4).
-    pair(`Quieter text on ${where}`, softText, background);
-  }
-  pair("The text of a button under the pointer", levelColors(0).background, brand.colors.deep);
-  pair("A link in the shared footer band's colour", brand.colors.deep, levelColors(0).background);
+  const { colors, cloths, logo, fonts } = brand;
 
-  const { onLight, onDark, favicon } = brand.logo;
-  for (const file of [onLight, onDark, favicon]) {
-    if (file && !fs.existsSync(path.join(root, "public", file))) problems.push(`brand.ts names ${file}, but public${file} does not exist.`);
+  // Running text on every plain ground, and on the light washes behind notices and selected items.
+  for (const ground of ["cotton", "cottonDeep", "paper", "indigoWash"]) {
+    for (const text of ["ink", "inkSoft", "indigo"]) pair(`${text} on ${ground}`, colors[text], colors[ground]);
   }
-  if (Boolean(onLight) !== Boolean(onDark)) problems.push("The logo needs both versions: onLight and onDark in brand.ts.");
-  if (!fs.existsSync(path.join(root, brand.fonts.shareImage))) problems.push(`The share image font is missing: ${brand.fonts.shareImage}`);
+  for (const message of ["leaf", "madder"]) {
+    pair(`ink on ${message}Wash`, colors.ink, colors[`${message}Wash`]);
+    for (const ground of ["cotton", "paper", `${message}Wash`]) pair(`${message} on ${ground}`, colors[message], colors[ground]);
+  }
+  // Buttons, also under the pointer, and the short messages at the edge of the screen.
+  for (const ground of ["indigo", "indigoStrong", "indigoDeep", "madder"]) pair(`cotton on ${ground}`, colors.cotton, colors[ground]);
+  // Every cloth: its text, its quieter text, and a button on it, also under the pointer.
+  for (const [name, { ground, text, soft, knot }] of Object.entries(cloths)) {
+    pair(`Text on the ${name} cloth`, text, ground);
+    pair(`Quieter text on the ${name} cloth`, soft, ground);
+    pair(`A button under the pointer on the ${name} cloth`, ground, knot);
+  }
+
+  for (const name of ["onLight", "onDark", "withTaglineOnLight", "withTaglineOnDark", "symbol"]) {
+    const src = logo[name]?.src;
+    if (!src) problems.push(`The logo needs ${name} in brand.ts.`);
+    else if (!fs.existsSync(path.join(root, "public", src))) problems.push(`brand.ts names ${src}, but public${src} does not exist.`);
+  }
+  for (const file of [fonts.shareHeading, fonts.shareText]) {
+    if (!fs.existsSync(path.join(root, file))) problems.push(`The share image font is missing: ${file}`);
+  }
 
   console.log(`Checked ${scanned.length} files and ${pairs} pairs of colours.`);
 } catch (error) {
