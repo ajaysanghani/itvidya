@@ -79,10 +79,10 @@ export const brand = {
 
   /** Logo files, kept in public/brand/. Width and height are the shape of the drawing. */
   logo: {
-    onLight: { src: "/brand/itvidya-light.svg", width: 293, height: 100 },
-    onDark: { src: "/brand/itvidya-dark.svg", width: 293, height: 100 },
-    withTaglineOnLight: { src: "/brand/itvidya-tagline-light.svg", width: 293, height: 100 },
-    withTaglineOnDark: { src: "/brand/itvidya-tagline-dark.svg", width: 293, height: 100 },
+    onLight: { src: "/brand/itvidya-light.svg", width: 291, height: 100 },
+    onDark: { src: "/brand/itvidya-dark.svg", width: 291, height: 100 },
+    withTaglineOnLight: { src: "/brand/itvidya-tagline-light.svg", width: 291, height: 100 },
+    withTaglineOnDark: { src: "/brand/itvidya-tagline-dark.svg", width: 291, height: 100 },
     /** The flower on a solid tile, for the favicon. Only the outer petals: the inner ones blur when small. */
     symbol: { src: "/brand/symbol.svg", width: 64, height: 64 },
     /** The whole flower on a tile, for a phone's home screen. */
