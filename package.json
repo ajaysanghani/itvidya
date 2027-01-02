@@ -16,7 +16,7 @@
     "@fontsource/eczar": "^5.3.1",
     "@fontsource/mukta": "^6.0.0",
     "@hookform/resolvers": "^7.0.34",
-    "@sasarjan/web-core": "0.3.1",
+    "@sasarjan/web-core": "0.6.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "jose": "^6.3.1",

@@ -307,8 +307,9 @@ html:not([data-member="admin"]) .if-admin {
 }
 
 /*
- * The shared SaSarjan band and the /ecosystem page (@sasarjan/web-core). They are styled only through
- * their --swc-* tokens. The package's stylesheet is imported before this file.
+ * The shared SaSarjan footer and the /ecosystem page (@sasarjan/web-core). The page is styled only through
+ * these --swc-* tokens. The footer is always white with its own colours, and takes only the width and gutter.
+ * The package's stylesheet is imported before this file.
  */
 :root {
   --swc-text: var(--brand-ink);
@@ -322,13 +323,6 @@ html:not([data-member="admin"]) .if-admin {
   --swc-radius: var(--brand-radius);
   --swc-gutter: var(--gutter);
   --swc-max-width: calc(80rem + 2 * var(--gutter));
-}
-.site-footer .swc-footer {
-  --swc-footer-bg: transparent;
-  --swc-footer-text: var(--cloth-text);
-  --swc-footer-muted: var(--cloth-soft);
-  --swc-border: color-mix(in srgb, var(--cloth-text) 22%, transparent);
-  --swc-footer-focus: var(--cloth-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

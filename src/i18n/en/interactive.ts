@@ -7,7 +7,6 @@ export const interactive = {
     menu: "Menu",
     close: "Close",
     mainNavigation: "Main",
-    footerNavigation: "Footer",
     draftNotice: "This is a first version. A lawyer will check it before paid programmes open.",
     readOnly: "Accounts are not open yet. You can read everything that is public.",
   },

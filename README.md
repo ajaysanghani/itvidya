@@ -93,7 +93,7 @@ If analytics are ever added, name them on the Source page. It tells visitors wha
 
 ## Shared SaSarjan ecosystem
 
-`/ecosystem` and the band in the footer come from [`@sasarjan/web-core`](https://www.npmjs.com/package/@sasarjan/web-core), pinned to an exact version. Their wording lives in that package, including the line that describes IT Vidya. This site only sets options in `src/site.config.ts` and `--swc-*` tokens in `src/app/globals.css`. Dependabot opens a weekly pull request for new releases.
+`/ecosystem` and the footer come from [`@sasarjan/web-core`](https://www.npmjs.com/package/@sasarjan/web-core), pinned to an exact version. The wording of `/ecosystem`, the footer's design, the family logos, the Bharat SaSarjan banner and the WhatsApp invite live in that package. ITVidya's own footer links and tagline stay here: the top of `src/site.config.ts` says where to change each. The `--swc-*` tokens are in `src/app/globals.css`. Dependabot opens a weekly pull request for new releases.
 
 ## Version 1
 
